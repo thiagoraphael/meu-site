@@ -10,6 +10,7 @@ import { toString, plain as plainText } from './src/lib/html.mjs';
 import { parseFrontMatter, markdownToHtml, readingMinutes } from './src/lib/markdown.mjs';
 import { retangulosCss } from './src/components/RotatedRect.mjs';
 import { hasImage } from './src/components/Picture.mjs';
+import { validarPagina } from './src/lib/validar.mjs';
 
 const ROOT = dirname(new URL(import.meta.url).pathname);
 const OUT = join(ROOT, 'dist');
@@ -146,10 +147,7 @@ for (const f of pageFiles) {
     const file = r.path.endsWith('/') ? join(OUT, r.path, 'index.html') : join(OUT, r.path);
     await mkdir(dirname(file), { recursive: true });
     const out = toString(r.html);
-    const h1 = (out.match(/<h1[\s>]/g) || []).length;
-    if (h1 !== 1) throw new Error(`${r.path}: precisa de exatamente um <h1> (achei ${h1})`);
-    const semAlt = out.match(/<img(?![^>]*\balt=)[^>]*>/g);
-    if (semAlt) throw new Error(`${r.path}: <img> sem alt → ${semAlt[0]}`);
+    validarPagina(r.path, out);
     await writeFile(file, out);
     rotas.push(r);
   }

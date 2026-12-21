@@ -3,7 +3,9 @@
 import { readFileSync } from 'node:fs';
 import { html, attrs } from '../lib/html.mjs';
 
-const manifest = JSON.parse(readFileSync(new URL('../../content/_images.json', import.meta.url), 'utf8'));
+let manifest = JSON.parse(readFileSync(new URL('../../content/_images.json', import.meta.url), 'utf8'));
+/** Troca o manifesto de imagens (o site de design usa o dele). Chame antes de renderizar. */
+export const useImages = (images) => { manifest = images; };
 export const hasImage = (name) => Boolean(name && manifest[name]);
 
 const srcset = (file, widths, ext, q) => widths.map((w) => `/assets/img/${file}-${w}.${ext}${q} ${w}w`).join(', ');

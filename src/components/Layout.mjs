@@ -2,7 +2,7 @@
 import { html, raw, plain } from '../lib/html.mjs';
 
 /**
- * @param {object} ctx  contexto do build (site, assets)
+ * @param {object} ctx  contexto do build (site, assets). site.feed: false tira o link do RSS; assets.js é opcional.
  * @param {{ title:string, description:string, path:string, og?:string, ogAlt?:string, type?:string,
  *           noindex?:boolean, jsonLd?:object|object[], bodyClass?:string, preloadImage?:string, css?:string[], js?:string[],
  *           article?:{ published:string, section?:string, tags?:string[] } }} meta
@@ -51,7 +51,7 @@ ${meta.article ? html`<meta property="article:published_time" content="${meta.ar
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
 <meta name="twitter:image" content="${og}">
-<link rel="alternate" type="application/rss+xml" title="Blog · ${site.nome}" href="${new URL('/blog/feed.xml', site.url).href}">
+${site.feed === false ? '' : html`<link rel="alternate" type="application/rss+xml" title="Blog · ${site.nome}" href="${new URL('/blog/feed.xml', site.url).href}">`}
 <link rel="preload" href="/assets/fonts/kanit-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
 ${meta.preloadImage ? raw(meta.preloadImage) : ''}
 <link rel="stylesheet" href="${assets.css}">${(meta.css || []).map((h) => html`
@@ -62,7 +62,7 @@ ${meta.preloadImage ? raw(meta.preloadImage) : ''}
 <noscript><link rel="stylesheet" href="https://use.typekit.net/qdp6how.css"></noscript>
 ${ld ? raw(`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`) : ''}
 <script>document.documentElement.classList.add('js')</script>
-<script src="${assets.js}" defer></script>${(meta.js || []).map((s) => html`
+${assets.js ? html`<script src="${assets.js}" defer></script>` : ''}${(meta.js || []).map((s) => html`
 <script src="${s}" defer></script>`)}
 ${an ? html`<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
