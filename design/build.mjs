@@ -38,8 +38,12 @@ const cssFiles = [
 ];
 let css = '';
 for (const f of cssFiles) css += `${await readFile(f, 'utf8')}\n`;
-const assets = { css: `/assets/css/design.${createHash('sha256').update(css).digest('hex').slice(0, 8)}.css` };
+const js = await readFile(join(HERE, 'src/scripts/design.js'), 'utf8');
+const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
+const assets = { css: `/assets/css/design.${hash(css)}.css`, js: `/assets/js/design.${hash(js)}.js` };
+await mkdir(join(OUT, 'assets/js'), { recursive: true });
 await writeFile(join(OUT, assets.css), css);
+await writeFile(join(OUT, assets.js), js);
 
 // ---------- Páginas ----------
 const analytics = process.env.VERCEL === '1' ? site.analytics : null;

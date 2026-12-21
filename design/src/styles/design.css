@@ -2,6 +2,17 @@
 .accent--roxo { color: var(--tr-roxo); }
 h1 .accent, h2 .accent { text-transform: none; line-height: inherit; }
 
+/* A Velzyland desenha as letras bem abaixo da linha de base (o centro fica .28em abaixo do centro da linha)
+   e com um recuo à esquerda. Aqui ela é centralizada nas maiúsculas da Kanit. A classe .velzyland só entra
+   no <html> quando a fonte da Adobe carrega (src/scripts/design.js), pra não deslocar a fonte reserva. */
+.velzyland :is(h1, h2) .accent {
+  position: relative; top: -.39em;
+  display: inline-block; vertical-align: middle;
+  margin-left: .1em;
+  font-size: .78em; line-height: 1;
+}
+.velzyland .d-contato__titulo .accent { display: block; top: -.25em; margin-left: .13em; font-size: 1em; line-height: inherit; }
+
 .d-rotulo {
   font: var(--weight-mono-regular) var(--type-caption) / var(--leading-caption) var(--font-mono);
   letter-spacing: var(--tracking-caps);
