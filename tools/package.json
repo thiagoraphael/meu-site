@@ -5,6 +5,7 @@
   "description": "Ferramentas de desenvolvimento (não rodam no deploy): otimização de imagens e geração das imagens Open Graph.",
   "scripts": {
     "images": "node images.mjs",
+    "images:design": "node images-design.mjs",
     "og": "node og.mjs"
   },
   "devDependencies": {

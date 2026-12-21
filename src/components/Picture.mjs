@@ -19,14 +19,15 @@ export function Picture({ name, alt, sizes = '100vw', eager = false, ratio, clas
   if (!hasImage(name)) {
     return html`<div class="media media--empty ${className}" style="${style}" role="img" aria-label="${alt} (imagem em breve)"><img class="media__mark" src="/assets/logos/th-lima.svg" alt="" width="48" height="47" loading="lazy" decoding="async"><span class="media__note">Imagem em breve</span></div>`;
   }
-  const { width, height, widths } = manifest[name];
+  // webp: larguras do formato de reserva. Sem o campo, são as mesmas do AVIF.
+  const { width, height, widths, webp = widths } = manifest[name];
   const file = name;
   const q = manifest[name].v ? `?v=${manifest[name].v}` : '';
   // ratio "auto": o quadro segue a proporção da própria imagem, sem cortar.
   const style2 = ratio === 'auto' ? `aspect-ratio:${width}/${height}` : style;
-  const largest = widths[widths.length - 1];
-  return html`<div class="media ${className}" style="${style2}"><span class="media__skeleton" aria-hidden="true"><span class="media__loading">carregando…</span><span class="skeleton__bar-track"><span class="skeleton__bar"></span></span></span><picture><source type="image/avif" srcset="${srcset(file, widths, 'avif', q)}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(file, widths, 'webp', q)}" sizes="${sizes}"><img${attrs({
-    src: `/assets/img/${file}-${widths.includes(800) ? 800 : largest}.webp${q}`,
+  const largest = webp[webp.length - 1];
+  return html`<div class="media ${className}" style="${style2}"><span class="media__skeleton" aria-hidden="true"><span class="media__loading">carregando…</span><span class="skeleton__bar-track"><span class="skeleton__bar"></span></span></span><picture><source type="image/avif" srcset="${srcset(file, widths, 'avif', q)}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(file, webp, 'webp', q)}" sizes="${sizes}"><img${attrs({
+    src: `/assets/img/${file}-${webp.includes(800) ? 800 : largest}.webp${q}`,
     alt,
     width,
     height,
@@ -40,6 +41,7 @@ export function Picture({ name, alt, sizes = '100vw', eager = false, ratio, clas
 export const imageUrl = (name, w = 800, ext = 'webp') => {
   const m = manifest[name];
   if (!m) return '';
-  const width = m.widths.includes(w) ? w : m.widths[m.widths.length - 1];
+  const widths = (ext === 'webp' && m.webp) || m.widths;
+  const width = widths.includes(w) ? w : widths[widths.length - 1];
   return `/assets/img/${name}-${width}.${ext}${m.v ? `?v=${m.v}` : ''}`;
 };

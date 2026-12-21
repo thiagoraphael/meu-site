@@ -46,4 +46,12 @@ npm run build:design    # gera design/dist/
 npm run dev:design      # build + servidor local
 ```
 
+Imagens: os originais ficam fora do repositório, nas pastas `cheia`, `dupla`, `quarto` e `mini` (o tamanho em que a imagem aparece). Para gerar:
+
+```bash
+cd tools
+npm i
+npm run images:design -- "C:\caminho\dos\originais"
+```
+
 Textos em `design/content/`. Enquanto `design/content/site.json` tiver `"publicado": false`, as páginas saem com `noindex`.
