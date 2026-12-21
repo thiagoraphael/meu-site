@@ -1,0 +1,44 @@
+{
+  "ordem": 8,
+  "nome": "Animedic",
+  "tipo": "identidade",
+  "titulo": "Ani[[medic]]",
+  "descricao": "Redesign da identidade da Animedic, hospital veterinário: símbolo, paleta, papelaria, uniformes e carteirinha do pet.",
+  "tags": ["Redesign", "Identidade visual"],
+  "cor": "#42DEB7",
+  "card": {
+    "img": "animedic-vitrine-com-o-logo",
+    "formato": "meia",
+    "tags": "Redesign · Identidade"
+  },
+  "texto": "Redesign da identidade da Animedic, hospital veterinário recém-aberto que queria parecer moderno e passar cuidado. A cruz médica foi redesenhada em traço contínuo e esconde o perfil de um cachorro. Azul-marinho, azul e verde-água seguem do símbolo para a papelaria, os uniformes e a carteirinha do pet.",
+  "ficha": [
+    { "k": "Cliente", "v": "Animedic, hospital veterinário" },
+    { "k": "Ano", "v": "2022" },
+    { "k": "Entregas", "v": "Logo, símbolo, paleta, papelaria, uniformes, carteirinha pet e sinalização" }
+  ],
+  "secoes": [
+    {
+      "galeria": [
+        ["animedic-fachada-com-o-logo-animedic"],
+        ["animedic-rascunhos-e-simbolo-final", "animedic-logo-antigo-e-simbolo-novo"],
+        ["animedic-grid-de-construcao-do-simbolo", "animedic-simbolo-sobre-perfil-de-cachorro"]
+      ]
+    },
+    {
+      "titulo": "Marca [[e versões]]",
+      "galeria": [
+        ["animedic-logo-horizontal", "animedic-cruz-cheia", "animedic-simbolo-em-linha"],
+        ["animedic-logo-vertical", "animedic-paleta-de-cores", "animedic-papelaria"]
+      ]
+    },
+    {
+      "titulo": "No [[dia a dia]]",
+      "galeria": [
+        ["animedic-vitrine-com-o-logo"],
+        ["animedic-bulldog-com-bandana", "animedic-jaleco-bordado"],
+        ["animedic-camiseta-auxiliar-veterinario", "animedic-carteirinha-do-pet", "animedic-cartao-de-visita"]
+      ]
+    }
+  ]
+}

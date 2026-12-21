@@ -54,4 +54,15 @@ npm i
 npm run images:design -- "C:\caminho\dos\originais"
 ```
 
-Textos em `design/content/`. Enquanto `design/content/site.json` tiver `"publicado": false`, as páginas saem com `noindex`.
+Conteúdo do design, tudo em `design/content/`:
+
+| Arquivo | O que tem |
+| --- | --- |
+| `cases/<slug>.json` | Um por case: título, ficha, cores, seções e galeria. O nome do arquivo é a URL e `ordem` define a sequência |
+| `paginas/*.json` | Textos da home, das Artes Pessoais e do 404 |
+| `imagens.json` | Descrição (alt) de cada imagem |
+| `site.json` | Menu, links e rodapé |
+
+Na `galeria`, cada lista é uma linha e a quantidade de nomes é a quantidade de imagens lado a lado. Destaque em Velzyland: `[[palavra]]`. O build para e avisa se uma imagem não existir ou estiver sem descrição.
+
+Enquanto `design/content/site.json` tiver `"publicado": false`, as páginas saem com `noindex`.

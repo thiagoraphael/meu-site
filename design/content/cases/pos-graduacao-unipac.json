@@ -1,0 +1,41 @@
+{
+  "ordem": 7,
+  "nome": "Pós-Graduação",
+  "tipo": "campanha",
+  "titulo": "Pós-[[graduação]]",
+  "descricao": "Campanha de Pós-Graduação do Grupo FUPAC·UNIPAC: key visual, paleta, posts, cartazes e outdoor.",
+  "tags": ["Campanha", "Social media", "OOH"],
+  "cor": "#FFB547",
+  "card": {
+    "img": "pos-graduacao-sobre-degrade",
+    "formato": "meia",
+    "tags": "Campanha · Social media"
+  },
+  "texto": "Campanha de Pós-Graduação do Grupo FUPAC·UNIPAC. O mote \"Leve sua jornada ao próximo nível\" ganhou fotos em preto e branco recortadas sobre cores chapadas com raios, e títulos em faixas de borda rasgada. Cada cor da paleta virou uma peça, o que deixa o feed variado com o mesmo sistema.",
+  "ficha": [
+    { "k": "Cliente", "v": "Grupo FUPAC·UNIPAC" },
+    { "k": "Ano", "v": "2025" },
+    { "k": "Entregas", "v": "Key visual, paleta, posts, cartazes e outdoor" }
+  ],
+  "secoes": [
+    {
+      "galeria": [
+        ["pos-graduacao-sobre-degrade"],
+        ["pos-estudantes-recortados-em-preto-e-branco", "pos-leve-sua-jornada-ao-proximo-nivel"],
+        ["pos-paleta-da-campanha"]
+      ]
+    },
+    {
+      "titulo": "Posts [[em cor chapada]]",
+      "galeria": [
+        ["pos-post-analises-clinicas", "pos-post-roxo", "pos-post-amarelo", "pos-post-rosa", "pos-post-azul"]
+      ]
+    },
+    {
+      "titulo": "Cartaz [[e outdoor]]",
+      "galeria": [
+        ["pos-cartaz-amarelo-em-muro", "pos-cartaz-roxo-em-muro", "pos-outdoor-rosa"]
+      ]
+    }
+  ]
+}

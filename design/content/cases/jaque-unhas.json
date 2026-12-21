@@ -1,0 +1,31 @@
+{
+  "ordem": 2,
+  "nome": "Jaque Unhas",
+  "tipo": "identidade",
+  "titulo": "Jaque [[unhas]]",
+  "descricao": "Identidade visual da Jaque Unhas, manicure em Barbacena: lettering retrô, padrões, posts, cartões e fachada.",
+  "tags": ["Identidade visual", "Social media"],
+  "cor": "#F48A99",
+  "corBloco": "#F06C7E",
+  "card": {
+    "img": "jaque-post-com-estrelas",
+    "formato": "meia",
+    "tags": "Identidade · Social media"
+  },
+  "texto": "Identidade para uma manicure e pedicure do Pontilhão, em Barbacena. Um lettering retrô com curvas de esmalte, uma paleta de rosa e azul e um kit de padrões (estrelas, ondas e elipses) que deixa o feed reconhecível de longe, da fachada ao cartão de visita.",
+  "ficha": [
+    { "k": "Cliente", "v": "Jaqueline Aparecida" },
+    { "k": "Ano", "v": "2026" },
+    { "k": "Entregas", "v": "Logo, padrões, posts, perfil do Instagram, cartões e fachada" }
+  ],
+  "secoes": [
+    {
+      "galeria": [
+        ["jaque-modelo-do-perfil-no-instagram", "jaque-fachada-com-placa-rosa"],
+        ["jaque-post-com-estrelas", "jaque-post-com-ondas", "jaque-post-com-explosao", "jaque-post-com-padrao-de-estrelas"],
+        ["jaque-post-com-elipses-azuis", "jaque-post-com-elipses-rosa", "jaque-cartao-sobre-tecido", "jaque-cartao-de-visita-no-bolso"],
+        ["jaque-unhas-rosa-sobre-folha", "jaque-nail-art-com-dourado", "jaque-manicure-em-atendimento"]
+      ]
+    }
+  ]
+}

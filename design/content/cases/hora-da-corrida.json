@@ -1,0 +1,128 @@
+{
+  "ordem": 5,
+  "nome": "Hora da Corrida",
+  "tipo": "identidade",
+  "titulo": "Hora da [[corrida]]",
+  "descricao": "Identidade visual e social media da Hora da Corrida, página de Fórmula 1: símbolo, race weeks, autódromos, horários e a série de campeões.",
+  "tags": ["Identidade visual", "Social media", "F1"],
+  "cor": "#55E8FF",
+  "card": {
+    "img": "home-hora-da-corrida",
+    "formato": "cheia",
+    "tags": "Identidade · Direção de arte · F1"
+  },
+  "texto": "Identidade visual da Hora da Corrida, página de Instagram sobre Fórmula 1 com horários das corridas, pilotos e autódromos. A marca precisava carregar o que prende o fã na F1: a precisão, a velocidade e a fração de segundo que decide uma corrida.",
+  "ficha": [
+    { "k": "Cliente", "v": "Hora da Corrida" },
+    { "k": "Região", "v": "Brasil" },
+    { "k": "Ano", "v": "2024–2025" },
+    { "k": "Direção de arte", "v": "Thiago Raphael" }
+  ],
+  "secoes": [
+    {
+      "galeria": [
+        ["hdc-abertura"],
+        ["hdc-simbolo-relogio"]
+      ]
+    },
+    {
+      "titulo": "O [[símbolo]]",
+      "texto": "O tempo está em tudo numa corrida, da duração de uma volta ao momento exato de uma ultrapassagem. Daí vieram o nome e o conceito: um espaço para manter o fã em dia com os horários das provas. Para o símbolo, a referência tinha que ser um relógio. O processo começou no desenho de um relógio de bolso, passou por testes como um relógio no lugar da roda e terminou num desenho mais geométrico e estilizado.",
+      "galeria": [
+        ["hdc-rascunhos"],
+        ["hdc-logo-duas-linhas", "hdc-logo-horizontal"],
+        ["hdc-logo-simbolo", "hdc-logo-selo"],
+        ["hdc-paleta"],
+        ["hdc-notebook"],
+        ["hdc-camisa"],
+        ["hdc-piloto"],
+        ["hdc-adesivos"],
+        ["hdc-2024-raceweek-las-vegas", "hdc-2024-raceweek-brasil", "hdc-2024-raceweek-monaco"],
+        ["hdc-2024-horarios-azerbaijao", "hdc-2024-horarios-singapura", "hdc-2024-horarios-qatar"],
+        ["hdc-2024-volta-mais-rapida", "hdc-2024-vencedor-verde-vivo", "hdc-2024-piloto-do-dia-trofeu", "hdc-2024-vencedor-verde"],
+        ["hdc-kart"]
+      ]
+    },
+    {
+      "rotulo": "Social media 2025",
+      "titulo": "Temporada [[2025]]",
+      "texto": "Os mesmos três posts por etapa, com outra linguagem. O Race Week virou pôster de colagem, com direção de arte própria para cada país.",
+      "galeria": [
+        ["hdc-2025-raceweek-arabia-saudita", "hdc-2025-raceweek-miami", "hdc-2025-raceweek-imola", "hdc-2025-raceweek-monaco"],
+        ["hdc-2025-raceweek-espanha", "hdc-2025-raceweek-canada", "hdc-2025-raceweek-austria", "hdc-2025-raceweek-silverstone"]
+      ]
+    },
+    {
+      "titulo": "Os [[autódromos]]",
+      "texto": "A foto do circuito vaza da moldura branca, que leva o nome da pista, as datas e o traçado.",
+      "galeria": [
+        ["hdc-2025-autodromo-arabia-saudita", "hdc-2025-autodromo-miami", "hdc-2025-autodromo-imola", "hdc-2025-autodromo-monaco"],
+        ["hdc-2025-autodromo-espanha", "hdc-2025-autodromo-canada", "hdc-2025-autodromo-austria", "hdc-2025-autodromo-silverstone"]
+      ]
+    },
+    {
+      "titulo": "Os [[horários]]",
+      "texto": "O mesmo cartão, agora com a programação de sexta a domingo. Cada etapa tem a sua cor, e carros e pilotos passam por cima da borda.",
+      "galeria": [
+        ["hdc-2025-horarios-arabia-saudita", "hdc-2025-horarios-miami", "hdc-2025-horarios-imola", "hdc-2025-horarios-monaco"],
+        ["hdc-2025-horarios-espanha", "hdc-2025-horarios-canada", "hdc-2025-horarios-austria", "hdc-2025-horarios-silverstone"]
+      ]
+    },
+    {
+      "rotulo": "Social media 2024",
+      "titulo": "Temporada [[2024]]",
+      "texto": "Um estudo pessoal que juntou a paixão por F1 com design gráfico. O perfil compartilhava os horários de cada Grande Prêmio e virou campo de teste para explorar e treinar abordagens e técnicas diferentes.",
+      "galeria": [
+        ["hdc-2024-banner"]
+      ]
+    },
+    {
+      "titulo": "A [[organização]]",
+      "texto": "Toda semana de Grande Prêmio tinha três posts principais. O primeiro abria a semana avisando que tinha corrida, com os horários de treinos, classificação e corrida, e da sprint quando havia.",
+      "carrossel": true,
+      "galeria": [
+        ["hdc-2024-raceweek-abu-dhabi", "hdc-2024-raceweek-austria", "hdc-2024-raceweek-azerbaijao", "hdc-2024-raceweek-belgica", "hdc-2024-raceweek-brasil", "hdc-2024-raceweek-canada", "hdc-2024-raceweek-china"],
+        ["hdc-2024-raceweek-emilia-romagna", "hdc-2024-raceweek-espanha", "hdc-2024-raceweek-estados-unidos", "hdc-2024-raceweek-gra-bretanha", "hdc-2024-raceweek-holanda", "hdc-2024-raceweek-hungria", "hdc-2024-raceweek-italia"],
+        ["hdc-2024-raceweek-las-vegas", "hdc-2024-raceweek-mexico", "hdc-2024-raceweek-miami", "hdc-2024-raceweek-monaco", "hdc-2024-raceweek-qatar", "hdc-2024-raceweek-singapura"]
+      ]
+    },
+    {
+      "titulo": "Os [[autódromos]]",
+      "texto": "O segundo post da semana apresentava o autódromo onde o Grande Prêmio do fim de semana seria disputado.",
+      "carrossel": true,
+      "galeria": [
+        ["hdc-2024-autodromo-red-bull-ring", "hdc-2024-autodromo-enzo-e-dino-ferrari", "hdc-2024-autodromo-hermanos-rodriguez", "hdc-2024-autodromo-jose-carlos-pace", "hdc-2024-autodromo-baku", "hdc-2024-autodromo-spa-francorchamps", "hdc-2024-autodromo-shanghai"],
+        ["hdc-2024-autodromo-gilles-villeneuve", "hdc-2024-autodromo-circuit-of-the-americas", "hdc-2024-autodromo-barcelona-catalunya", "hdc-2024-autodromo-zandvoort", "hdc-2024-autodromo-hungaroring", "hdc-2024-autodromo-las-vegas", "hdc-2024-autodromo-lusail"],
+        ["hdc-2024-autodromo-marina-bay", "hdc-2024-autodromo-miami", "hdc-2024-autodromo-monaco", "hdc-2024-autodromo-monza", "hdc-2024-autodromo-silverstone", "hdc-2024-autodromo-yas-marina"]
+      ]
+    },
+    {
+      "titulo": "Os [[horários]]",
+      "texto": "O último post da semana trazia a programação completa: treinos, classificação para a corrida e para a sprint e os horários das corridas.",
+      "carrossel": true,
+      "galeria": [
+        ["hdc-2024-horarios-china", "hdc-2024-horarios-miami", "hdc-2024-horarios-emilia-romagna", "hdc-2024-horarios-monaco", "hdc-2024-horarios-canada", "hdc-2024-horarios-espanha", "hdc-2024-horarios-austria"],
+        ["hdc-2024-horarios-gra-bretanha", "hdc-2024-horarios-hungria", "hdc-2024-horarios-belgica", "hdc-2024-horarios-holanda", "hdc-2024-horarios-italia", "hdc-2024-horarios-azerbaijao", "hdc-2024-horarios-singapura"],
+        ["hdc-2024-horarios-estados-unidos", "hdc-2024-horarios-mexico", "hdc-2024-horarios-brasil", "hdc-2024-horarios-las-vegas", "hdc-2024-horarios-qatar", "hdc-2024-horarios-abu-dhabi"]
+      ]
+    },
+    {
+      "titulo": "Outros [[posts]]",
+      "texto": "Por um tempo também rolaram posts variados, como os pilotos que fizeram a pole position e os vencedores de cada corrida.",
+      "galeria": [
+        ["hdc-2024-pole-position", "hdc-2024-piloto-do-dia-laranja", "hdc-2024-piloto-do-dia-roxo", "hdc-2024-pole-da-sprint", "hdc-2024-resultados-do-11-ao-ultimo", "hdc-2024-volta-mais-rapida"],
+        ["hdc-2024-vencedor-vermelho", "hdc-2024-resultados-do-4-ao-10", "hdc-2024-vencedor-verde", "hdc-2024-vencedor-azul"],
+        ["hdc-2024-grid-verde", "hdc-2024-grid-vermelho"]
+      ]
+    },
+    {
+      "rotulo": "Série especial",
+      "titulo": "Os [[campeões]]",
+      "texto": "Os oito primeiros campeões da Fórmula 1, na ordem do primeiro título: de Nino Farina, em 1950, a Jim Clark, em 1963. Colagem, papel rasgado e foto de época, com o selo da página colado como adesivo em quase todas.",
+      "galeria": [
+        ["hdc-campeoes-nino-farina", "hdc-campeoes-juan-manuel-fangio", "hdc-campeoes-alberto-ascari", "hdc-campeoes-mike-hawthorn"],
+        ["hdc-campeoes-jack-brabham", "hdc-campeoes-phil-hill", "hdc-campeoes-graham-hill", "hdc-campeoes-jim-clark"]
+      ]
+    }
+  ]
+}

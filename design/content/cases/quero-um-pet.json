@@ -1,0 +1,35 @@
+{
+  "ordem": 1,
+  "nome": "Quero um Pet",
+  "tipo": "identidade",
+  "titulo": "Quero [[um]] Pet",
+  "descricao": "Marca e interface do Quero um Pet, app que organiza a rotina de ONGs de proteção animal. Logo, símbolo, telas, cartaz e outdoor.",
+  "tags": ["Identidade visual", "UI", "Campanha"],
+  "cor": "#FF6EFF",
+  "card": {
+    "img": "home-app-quero-um-pet-num-celular",
+    "formato": "cheia",
+    "tags": "Identidade visual · UI · Campanha"
+  },
+  "texto": "Uma marca para um app que organiza a rotina de ONGs de proteção animal: cadastro de pets, adoções e as contas da ONG. O cachorro em traço solto virou o símbolo, e o rosa com azul deu a energia de que a causa precisava. A frase guia da campanha: tudo o que a ONG precisa em um só lugar.",
+  "ficha": [
+    { "k": "Tipo", "v": "Projeto autoral" },
+    { "k": "Ano", "v": "2025" },
+    { "k": "Entregas", "v": "Logo, símbolo, selo, UI do app, cartaz, outdoor e brindes" }
+  ],
+  "secoes": [
+    {
+      "galeria": [
+        ["qp-logo-quero-um-pet-sobre-gradiente"],
+        ["qp-logo-com-o-cachorro", "qp-selo-circular"],
+        ["qp-wordmark", "qp-simbolo-do-cachorro"],
+        ["qp-outdoor-da-campanha"],
+        ["qp-telas-do-app"],
+        ["qp-icone-do-app-no-celular", "qp-tela-de-boas-vindas-no-celular"],
+        ["qp-cartaz-com-gato-azul-na-rua"],
+        ["qp-ecobag-amarela", "qp-cartao"],
+        ["qp-foto-de-cachorro-com-o-logo"]
+      ]
+    }
+  ]
+}

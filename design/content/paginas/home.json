@@ -2,8 +2,35 @@
   "titulo": "Thiago Raphael · Identidade visual e direção de arte",
   "descricao": "Portfólio de design de Thiago Raphael: identidade visual, social media e direção de arte em Barbacena, MG, para todo o Brasil.",
   "rotulo": "Identidade visual · Direção de arte · Barbacena, MG",
-  "h1": "Marcas com [[personalidade]], feitas em Barbacena para o Brasil.",
+  "h1": "Marcas {quero-um-pet} com [[personalidade]], feitas em Barbacena {hora-da-corrida} para o Brasil.",
   "texto": "Sou Thiago Raphael, designer independente. Identidade visual, social media e direção de arte.",
+  "pilulas": {
+    "quero-um-pet": "home-pilula-quero-um-pet",
+    "hora-da-corrida": "home-pilula-hora-da-corrida"
+  },
+  "faixa": ["Identidade visual", "Logotipo", "Papelaria", "Social media", "Direção de arte", "Manipulação"],
+  "trabalhos": {
+    "titulo": "Trabalhos [[recentes]]"
+  },
+  "arte": {
+    "titulo": "Arte [[&]] esporte",
+    "texto": "Manipulação e direção de arte para posts de esporte e cultura pop: F1, futebol, NFL, música e cinema.",
+    "galeria": ["hdc-2025-raceweek-arabia-saudita", "arte-senna", "arte-fernanda-torres-ainda-estou-aqui", "hdc-2025-raceweek-miami", "arte-marta-rainha", "arte-race-day-gabriel-bortoleto", "arte-lady-gaga", "home-hamilton-e-senna-goat", "arte-cruzeiro-x-vasco", "arte-max-verstappen", "arte-selecao-brasileira", "arte-super-bowl"],
+    "link": "Ver Artes Pessoais Vol.1"
+  },
+  "sobre": {
+    "rotulo": "Sobre",
+    "titulo": "Marcas que não passam [[batido.]]",
+    "texto": [
+      "Sou designer e desenvolvedor front-end em Barbacena, MG. Trabalho com identidade visual, social media e direção de arte, e quando a marca precisa de um site, eu mesmo coloco no ar.",
+      "Atendo negócios locais e de todo o Brasil, de clínicas e estúdios a páginas de esporte e cultura pop."
+    ],
+    "img": "home-logo-thiago-raphael-sobre-gradiente"
+  },
+  "servicos": {
+    "rotulo": "Serviços",
+    "itens": ["Identidade visual", "Logotipo e símbolo", "Papelaria e aplicações", "Social media", "Direção de arte", "Marca + site"]
+  },
   "contato": {
     "rotulo": "Tem um projeto?",
     "titulo": "Vamos [[criar?]]"

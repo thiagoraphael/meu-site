@@ -1,0 +1,29 @@
+{
+  "titulo": "Artes Pessoais Vol.1 · Thiago Raphael",
+  "descricao": "Artes autorais de Thiago Raphael sobre Fórmula 1, futebol, NFL, música e cinema: manipulação, colagem e direção de arte.",
+  "rotulo": "Arte & esporte · Vol.1",
+  "h1": "Artes [[pessoais]]",
+  "cor": "#FF007F",
+  "texto": [
+    "Uma seleção das artes digitais que faço como estudo e para afiar o design gráfico. São trabalhos autorais, feitos em momentos de prática, curiosidade e experimentação, com estilos e temas diferentes.",
+    "A maioria é sobre Fórmula 1 e foi feita para a página Hora da Corrida. Fora da F1, também exploro futebol, música, cinema e cultura pop, sempre testando ideias novas, paletas, composições e narrativas visuais."
+  ],
+  "ficha": [
+    { "k": "Tipo", "v": "Projeto autoral" },
+    { "k": "Ano", "v": "2025" },
+    { "k": "Temas", "v": "F1, futebol, NFL, música, cinema" },
+    { "k": "Técnica", "v": "Manipulação, colagem e direção de arte" }
+  ],
+  "galeria": [
+    ["arte-de-abertura"],
+    ["arte-grid-de-pilotos", "arte-round-01-australia", "arte-round-02-china"],
+    ["arte-brasil-x-equador", "hdc-2025-raceweek-espanha"],
+    ["arte-max-verstappen", "hdc-2025-raceweek-miami", "arte-race-week-bahrein"],
+    ["arte-lewis-hamilton", "hdc-2025-raceweek-monaco"],
+    ["hdc-2025-raceweek-arabia-saudita", "arte-marta-rainha"],
+    ["arte-cruzeiro-x-vasco", "arte-lady-gaga", "arte-race-day-gabriel-bortoleto"],
+    ["arte-senna", "arte-super-bowl"],
+    ["arte-selecao-brasileira", "arte-fernanda-torres-ainda-estou-aqui"]
+  ],
+  "voltar": { "label": "Todos os trabalhos", "href": "/#trabalhos" }
+}

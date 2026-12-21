@@ -1,0 +1,51 @@
+{
+  "ordem": 6,
+  "nome": "Vestibular FUPAC·UNIPAC",
+  "tipo": "campanha",
+  "titulo": "Vestibular [[2025.01]]",
+  "descricao": "Campanha do Vestibular 2025.01 do Grupo FUPAC·UNIPAC: conceito, key visual, stories, posts por curso e mídia exterior.",
+  "tags": ["Campanha", "Social media", "OOH"],
+  "cor": "#FF7A2F",
+  "card": {
+    "img": "vestibular-colagem-de-estudantes-da-campanha",
+    "formato": "cheia",
+    "tags": "Campanha · Social media · OOH"
+  },
+  "texto": "Campanha do Vestibular 2025.01 do Grupo FUPAC·UNIPAC. O conceito \"A jornada começa aqui\" vira jogo de palavras com cada curso: a jornada para ser dentista, advogado, agrônomo. Quatro cores combinadas entre si, recortes de borda irregular e um personagem diferente em cada peça mantêm a campanha variada sem perder a unidade.",
+  "ficha": [
+    { "k": "Cliente", "v": "Grupo FUPAC·UNIPAC" },
+    { "k": "Ano", "v": "2025" },
+    { "k": "Entregas", "v": "Conceito, key visual, stories, posts por curso, banners e mídia exterior" }
+  ],
+  "secoes": [
+    {
+      "galeria": [
+        ["vestibular-colagem-de-estudantes-da-campanha"],
+        ["vestibular-2025-01-sobre-azul", "vestibular-a-jornada-comeca-aqui-sobre-laranja"],
+        ["vestibular-paleta-de-quatro-cores", "vestibular-estudante-com-mochila"]
+      ]
+    },
+    {
+      "titulo": "Stories [[4 cores]]",
+      "galeria": [
+        ["vestibular-story-azul", "vestibular-story-creme", "vestibular-story-laranja", "vestibular-story-verde"]
+      ]
+    },
+    {
+      "titulo": "A jornada [[por curso]]",
+      "galeria": [
+        ["vestibular-para-ser-publicitario", "vestibular-para-ser-pedagogo", "vestibular-para-ser-dentista", "vestibular-para-ser-medico-veterinario", "vestibular-para-ser-fisioterapeuta"],
+        ["vestibular-para-ser-farmaceutico", "vestibular-para-ser-advogado", "vestibular-para-ser-cientista-da-computacao", "vestibular-para-ser-contador"],
+        ["vestibular-para-ser-biomedico", "vestibular-para-ser-arquiteto-e-urbanista", "vestibular-para-ser-agronomo", "vestibular-para-ser-administrador"]
+      ]
+    },
+    {
+      "titulo": "Na [[rua]]",
+      "galeria": [
+        ["vestibular-banner-bolsas-de-ate-100"],
+        ["vestibular-abrigo-de-onibus", "vestibular-mupi-na-calcada", "vestibular-cartaz-em-muro-laranja"]
+      ]
+    }
+  ],
+  "nomeCurto": "Vestibular 2025"
+}

@@ -1,0 +1,28 @@
+{
+  "ordem": 3,
+  "nome": "Vet Bianca Lamas",
+  "tipo": "identidade",
+  "titulo": "Vet Bianca [[Lamas]]",
+  "descricao": "Identidade visual e papelaria da médica veterinária Bianca Lamas: logo, padrão gráfico, cartões, cadernos e calendário.",
+  "tags": ["Identidade visual", "Papelaria"],
+  "cor": "#FF9A3C",
+  "card": {
+    "img": "vet-cadernos-laranja-empilhados",
+    "formato": "meia",
+    "tags": "Identidade · Papelaria"
+  },
+  "texto": "Identidade para uma médica veterinária. A tipografia arredondada em caixa baixa deixa a marca próxima, e o padrão geométrico de laranja, azul e marrom vira assinatura em cada peça da papelaria, do cartão ao calendário.",
+  "ficha": [
+    { "k": "Cliente", "v": "Bianca Lamas, médica veterinária" },
+    { "k": "Ano", "v": "2022" },
+    { "k": "Entregas", "v": "Logo, padrão gráfico, cartões, timbrado, cadernos, tag e calendário" }
+  ],
+  "secoes": [
+    {
+      "galeria": [
+        ["vet-logo-vet-bianca-lamas-sobre-laranja", "vet-cadernos-laranja-empilhados", "vet-kit-de-papelaria-com-padrao", "vet-cartoes-e-tag"],
+        ["vet-cartao-marrom-sobre-pedra", "vet-bloco-com-padrao", "vet-papel-timbrado", "vet-calendario-de-mesa"]
+      ]
+    }
+  ]
+}

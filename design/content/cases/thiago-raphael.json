@@ -1,0 +1,34 @@
+{
+  "ordem": 4,
+  "nome": "Thiago Raphael",
+  "tipo": "identidade",
+  "titulo": "Thiago [[Raphael]]",
+  "descricao": "A marca pessoal de Thiago Raphael: monograma em blocos, assinatura em pichação, selo, papelaria e camiseta.",
+  "tags": ["Identidade visual", "Marca pessoal"],
+  "cor": "#FF007F",
+  "corRotulo": "#3D8BFF",
+  "corBloco": "#3D8BFF",
+  "card": {
+    "img": "tr-kit-de-papelaria",
+    "formato": "cheia",
+    "tags": "Marca pessoal · Identidade visual"
+  },
+  "texto": "Minha própria marca. Um monograma TR construído em blocos, como pixels, que funciona em tamanho de favicon e em pôster colado no poste. Ao lado dele, uma assinatura em pichação e um selo circular que dão o lado mais solto. A paleta de azul, roxo e rosa vira gradiente nas peças digitais, e o preto e branco segura o resto.",
+  "ficha": [
+    { "k": "Tipo", "v": "Projeto autoral" },
+    { "k": "Ano", "v": "2025" },
+    { "k": "Entregas", "v": "Monograma, logotipos, assinatura, selo, papelaria, adesivos, camiseta e pôster" }
+  ],
+  "secoes": [
+    {
+      "galeria": [
+        ["tr-logo-thiago-raphael-sobre-gradiente"],
+        ["tr-versoes-do-logo-em-azul"],
+        ["tr-selo-tr-sobre-gradiente", "tr-monograma-no-tablet"],
+        ["tr-kit-de-papelaria"],
+        ["tr-cartao-de-visita", "tr-adesivos-em-embalagem"],
+        ["tr-poster-colado-no-poste", "tr-camiseta-com-o-selo"]
+      ]
+    }
+  ]
+}

@@ -9,20 +9,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { toString } from '../src/lib/html.mjs';
 import { validarPagina } from '../src/lib/validar.mjs';
 import { useImages } from '../src/components/Picture.mjs';
+import { lerConteudo } from './src/lib/conteudo.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEV = join(HERE, '..');
 const OUT = join(HERE, 'dist');
-const readJson = async (p) => JSON.parse(await readFile(join(HERE, p), 'utf8'));
 const list = async (p) => (existsSync(join(HERE, p)) ? (await readdir(join(HERE, p))).sort() : []);
 
 // ---------- Conteúdo ----------
-const site = await readJson('content/site.json');
-const paginas = {};
-for (const f of await list('content/paginas')) {
-  if (f.endsWith('.json')) paginas[f.replace('.json', '')] = await readJson(`content/paginas/${f}`);
-}
-useImages(existsSync(join(HERE, 'content/_images.json')) ? await readJson('content/_images.json') : {});
+const { site, imagens, alts, paginas, cases } = await lerConteudo(join(HERE, 'content'));
+useImages(imagens);
 
 // ---------- Assets ----------
 await rm(OUT, { recursive: true, force: true });
@@ -47,7 +43,7 @@ await writeFile(join(OUT, assets.js), js);
 
 // ---------- Páginas ----------
 const analytics = process.env.VERCEL === '1' ? site.analytics : null;
-const ctx = { site, paginas, assets, analytics };
+const ctx = { site, paginas, cases, alts, assets, analytics };
 const rotas = [];
 for (const f of (await list('src/pages')).filter((x) => x.endsWith('.mjs'))) {
   const mod = await import(pathToFileURL(join(HERE, 'src/pages', f)).href);
@@ -70,4 +66,4 @@ if (site.publicado) {
 }
 await writeFile(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n${site.publicado ? `\nSitemap: ${abs('/sitemap.xml')}\n` : ''}`);
 
-console.log(`ok: ${rotas.length} páginas em design/dist/${site.publicado ? '' : ' · fora do Google (publicado: false)'}`);
+console.log(`ok: ${cases.length} cases, ${rotas.length} páginas em design/dist/${site.publicado ? '' : ' · fora do Google (publicado: false)'}`);
