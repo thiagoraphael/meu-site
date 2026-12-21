@@ -36,3 +36,14 @@ Destaque em Velzyland: escreva `[[palavra]]` no texto do JSON. Uma por bloco.
 - **Imagens Open Graph:** depois de mudar títulos, rode `cd tools && npm run og`.
 
 O build falha se uma página não tiver exatamente um `<h1>` ou se alguma `<img>` estiver sem `alt`, e atualiza o `TODO.md` com o conteúdo que ainda falta.
+
+## Site de design (`design/`)
+
+O design.thiagoraphael.com.br mora em `design/` e sai de um build próprio, publicado por um segundo projeto na Vercel com **Root Directory** em `design`. Tokens, fontes, logos, `Layout` e `Picture` são os mesmos daqui: mudar um deles muda os dois sites.
+
+```bash
+npm run build:design    # gera design/dist/
+npm run dev:design      # build + servidor local
+```
+
+Textos em `design/content/`. Enquanto `design/content/site.json` tiver `"publicado": false`, as páginas saem com `noindex`.

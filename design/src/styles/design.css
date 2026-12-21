@@ -1,0 +1,61 @@
+/* Site de design. Tokens, fontes e base vêm de src/styles/ (os mesmos do site de dev). */
+.accent--roxo { color: var(--tr-roxo); }
+h1 .accent, h2 .accent { text-transform: none; line-height: inherit; }
+
+.d-rotulo {
+  font: var(--weight-mono-regular) var(--type-caption) / var(--leading-caption) var(--font-mono);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.d-btn {
+  display: inline-flex; align-items: center; min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  border: var(--border-width) solid transparent;
+  font: var(--weight-mono) var(--type-caption) / 1.2 var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase; text-decoration: none;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.d-btn--lima { background: var(--tr-lima); color: var(--tr-escuro); }
+.d-btn--lima:hover { background: var(--tr-claro); color: var(--tr-escuro); }
+.d-btn--escuro { background: var(--tr-escuro); color: var(--tr-lima); }
+.d-btn--escuro:hover { background: var(--tr-roxo); color: var(--tr-claro); }
+.d-btn--linha { border-color: var(--tr-escuro); color: var(--tr-escuro); }
+.d-btn--linha:hover { background: var(--tr-escuro); color: var(--tr-claro); }
+
+.d-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-4); padding-block: var(--space-6);
+  font: var(--weight-mono-regular) var(--type-caption) / 1.2 var(--font-mono);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.d-header__logo { display: flex; align-items: center; gap: var(--space-3); color: var(--text-muted); text-decoration: none; }
+.d-header__nav { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.d-header__nav a { padding-block: var(--space-3); color: var(--text-on-dark); text-decoration: none; }
+.d-header__nav a:hover { color: var(--text-accent); }
+
+.d-hero {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8);
+  padding-block: clamp(48px, 8vw, 120px) var(--space-24);
+}
+.d-hero__titulo { max-width: 1300px; font-size: clamp(44px, 8.2vw, 128px); line-height: .98; text-transform: uppercase; text-wrap: wrap; }
+.d-hero__texto { max-width: 520px; font-size: var(--type-body-l); }
+
+.d-contato { background: var(--tr-lima); color: var(--tr-escuro); }
+.d-contato__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); padding-block: clamp(72px, 9vw, 120px); }
+.d-contato .d-rotulo { color: var(--tr-escuro); }
+.d-contato__titulo { font-size: clamp(64px, 13vw, 200px); line-height: .85; text-transform: uppercase; }
+.d-contato__titulo .accent { display: block; }
+.d-contato__acoes { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+
+.d-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4);
+  padding-block: var(--space-8);
+  font: var(--weight-mono-regular) var(--type-caption) / var(--leading-caption) var(--font-mono);
+  color: var(--text-muted);
+}
+.d-footer__marca { display: flex; align-items: center; gap: var(--space-3); }
+
+@media (prefers-reduced-motion: reduce) { .d-btn { transition: none; } }

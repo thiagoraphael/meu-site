@@ -1,0 +1,19 @@
+{
+  "url": "https://design.thiagoraphael.com.br",
+  "nome": "Thiago Raphael · Design",
+  "publicado": false,
+  "feed": false,
+  "dev": { "label": "Dev", "href": "https://thiagoraphael.com.br/" },
+  "nav": [
+    { "label": "Contato", "href": "/#contato" }
+  ],
+  "contato": { "label": "Vamos conversar", "href": "/#contato" },
+  "orcamento": { "label": "Pedir orçamento", "href": "https://thiagoraphael.com.br/links/" },
+  "instagram": { "label": "@thiagoraphael.dev", "href": "https://www.instagram.com/thiagoraphael.dev/" },
+  "legal": "© 2026 Thiago Raphael",
+  "local": "Barbacena, MG · atendo todo o Brasil",
+  "analytics": {
+    "webAnalytics": "/_vercel/insights/script.js",
+    "speedInsights": "/_vercel/speed-insights/script.js"
+  }
+}
