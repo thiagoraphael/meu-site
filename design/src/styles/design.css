@@ -118,7 +118,7 @@ h1 .accent, h2 .accent { text-transform: none; line-height: inherit; }
 
 /* Cases */
 .d-abertura { padding-block: var(--space-16) var(--space-12); }
-.d-abertura__titulo { margin-top: var(--space-5); font-size: clamp(52px, 10.5vw, 164px); line-height: .9; text-transform: uppercase; }
+.d-abertura__titulo { margin-top: var(--space-5); font-size: clamp(min(52px, 14.6vw), 10.5vw, 164px); line-height: .9; text-transform: uppercase; }
 .d-abertura__corpo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-12); margin-top: var(--space-12); }
 .d-abertura__texto { flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); font-size: clamp(18px, 1.6vw, 22px); color: #DADADA; }
 .d-ficha { flex: 1 1 260px; min-width: 0; display: grid; gap: 14px; font-size: 16px; }
