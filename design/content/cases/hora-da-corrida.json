@@ -35,13 +35,7 @@
         ["hdc-logo-duas-linhas", "hdc-logo-horizontal"],
         ["hdc-logo-simbolo", "hdc-logo-selo"],
         ["hdc-paleta"],
-        ["hdc-notebook"],
-        ["hdc-camisa"],
-        ["hdc-piloto"],
         ["hdc-adesivos"],
-        ["hdc-2024-raceweek-las-vegas", "hdc-2024-raceweek-brasil", "hdc-2024-raceweek-monaco"],
-        ["hdc-2024-horarios-azerbaijao", "hdc-2024-horarios-singapura", "hdc-2024-horarios-qatar"],
-        ["hdc-2024-volta-mais-rapida", "hdc-2024-vencedor-verde-vivo", "hdc-2024-piloto-do-dia-trofeu", "hdc-2024-vencedor-verde"],
         ["hdc-kart"]
       ]
     },
