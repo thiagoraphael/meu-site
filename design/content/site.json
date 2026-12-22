@@ -5,7 +5,9 @@
   "feed": false,
   "dev": { "label": "Dev", "href": "https://thiagoraphael.com.br/" },
   "nav": [
-    { "label": "Contato", "href": "/#contato" }
+    { "label": "Trabalhos", "href": "/#trabalhos" },
+    { "label": "Sobre", "href": "/#sobre" },
+    { "label": "Serviços", "href": "/#servicos" }
   ],
   "contato": { "label": "Vamos conversar", "href": "/#contato" },
   "orcamento": { "label": "Pedir orçamento", "href": "https://thiagoraphael.com.br/links/" },

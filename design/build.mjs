@@ -29,7 +29,7 @@ for (const p of ['assets/fonts', 'assets/logos', 'assets/icons', 'og/default.png
 if (existsSync(join(HERE, 'public'))) await cp(join(HERE, 'public'), OUT, { recursive: true });
 
 const cssFiles = [
-  ...['tokens.css', 'fonts.css', 'base.css', 'components/media.css'].map((f) => join(DEV, 'src/styles', f)),
+  ...['tokens.css', 'fonts.css', 'base.css', 'components/media.css', 'components/marquee.css'].map((f) => join(DEV, 'src/styles', f)),
   ...(await list('src/styles')).map((f) => join(HERE, 'src/styles', f)),
 ];
 let css = '';
@@ -43,7 +43,8 @@ await writeFile(join(OUT, assets.js), js);
 
 // ---------- Páginas ----------
 const analytics = process.env.VERCEL === '1' ? site.analytics : null;
-const ctx = { site, paginas, cases, alts, assets, analytics };
+const videos = new Set((await list('public/assets/video')).map((f) => f.replace('.mp4', '')));
+const ctx = { site, paginas, cases, imagens, alts, videos, assets, analytics };
 const rotas = [];
 for (const f of (await list('src/pages')).filter((x) => x.endsWith('.mjs'))) {
   const mod = await import(pathToFileURL(join(HERE, 'src/pages', f)).href);
@@ -54,6 +55,17 @@ for (const f of (await list('src/pages')).filter((x) => x.endsWith('.mjs'))) {
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, out);
     rotas.push(r);
+  }
+}
+
+// Todo link interno precisa levar a uma página que existe, e toda âncora a um id.
+const paths = new Map(rotas.map((r) => [r.path, toString(r.html)]));
+for (const [de, out] of paths) {
+  for (const [, href] of out.matchAll(/<a [^>]*href="([/#][^"]*)"/g)) {
+    const [caminho, id] = href.split('#');
+    const alvo = paths.get(caminho || de);
+    if (!alvo) throw new Error(`${de}: link quebrado → ${href}`);
+    if (id && !alvo.includes(`id="${id}"`)) throw new Error(`${de}: âncora não existe → ${href}`);
   }
 }
 
