@@ -2,7 +2,7 @@
   "url": "https://design.thiagoraphael.com.br",
   "nome": "Thiago Raphael · Design",
   "autor": { "nome": "Thiago Raphael", "id": "https://thiagoraphael.com.br/#thiago", "url": "https://thiagoraphael.com.br/sobre/" },
-  "publicado": false,
+  "publicado": true,
   "feed": false,
   "dev": { "label": "Dev", "href": "https://thiagoraphael.com.br/" },
   "nav": [

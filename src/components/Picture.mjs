@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs';
 import { html, attrs } from '../lib/html.mjs';
 
 let manifest = JSON.parse(readFileSync(new URL('../../content/_images.json', import.meta.url), 'utf8'));
-/** Troca o manifesto de imagens (o site de design usa o dele). Chame antes de renderizar. */
-export const useImages = (images) => { manifest = images; };
+let comSkeleton = true;
+/** Troca o manifesto de imagens (o site de design usa o dele, sem o "carregando…"). Chame antes de renderizar. */
+export const useImages = (images, { skeleton = true } = {}) => { manifest = images; comSkeleton = skeleton; };
 export const hasImage = (name) => Boolean(name && manifest[name]);
 
 const srcset = (file, widths, ext, q) => widths.map((w) => `/assets/img/${file}-${w}.${ext}${q} ${w}w`).join(', ');
@@ -26,7 +27,7 @@ export function Picture({ name, alt, sizes = '100vw', eager = false, ratio, clas
   // ratio "auto": o quadro segue a proporção da própria imagem, sem cortar.
   const style2 = ratio === 'auto' ? `aspect-ratio:${width}/${height}` : style;
   const largest = webp[webp.length - 1];
-  return html`<div class="media ${className}" style="${style2}"><span class="media__skeleton" aria-hidden="true"><span class="media__loading">carregando…</span><span class="skeleton__bar-track"><span class="skeleton__bar"></span></span></span><picture><source type="image/avif" srcset="${srcset(file, widths, 'avif', q)}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(file, webp, 'webp', q)}" sizes="${sizes}"><img${attrs({
+  return html`<div class="media ${className}" style="${style2}">${comSkeleton ? html`<span class="media__skeleton" aria-hidden="true"><span class="media__loading">carregando…</span><span class="skeleton__bar-track"><span class="skeleton__bar"></span></span></span>` : ''}<picture><source type="image/avif" srcset="${srcset(file, widths, 'avif', q)}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(file, webp, 'webp', q)}" sizes="${sizes}"><img${attrs({
     src: `/assets/img/${file}-${webp.includes(800) ? 800 : largest}.webp${q}`,
     alt,
     width,

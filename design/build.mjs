@@ -18,7 +18,7 @@ const list = async (p) => (existsSync(join(HERE, p)) ? (await readdir(join(HERE,
 
 // ---------- Conteúdo ----------
 const { site, imagens, alts, paginas, cases } = await lerConteudo(join(HERE, 'content'));
-useImages(imagens);
+useImages(imagens, { skeleton: false });
 
 // ---------- Assets ----------
 await rm(OUT, { recursive: true, force: true });
