@@ -1957,8 +1957,8 @@
       440
     ]
   },
-  "home-pilula-bulldog": {
-    "v": "2d2672f1",
+  "home-pilula-brasil": {
+    "v": "3110d2b2",
     "width": 1200,
     "height": 500,
     "widths": [
@@ -1993,6 +1993,18 @@
       440
     ]
   },
+  "home-pilula-jaque-cartao": {
+    "v": "af6c0b0e",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
   "home-pilula-jaque-unhas": {
     "v": "9dee9c3e",
     "width": 1200,
@@ -2005,8 +2017,44 @@
       440
     ]
   },
+  "home-pilula-pilotos-2026": {
+    "v": "a6cf41f8",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
+  "home-pilula-poster-tr": {
+    "v": "6f1f6155",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
   "home-pilula-quero-um-pet": {
     "v": "d0de2b92",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
+  "home-pilula-selo-tr": {
+    "v": "6ef246a2",
     "width": 1200,
     "height": 500,
     "widths": [
@@ -2041,8 +2089,20 @@
       440
     ]
   },
-  "home-pilula-vet-padrao": {
-    "v": "23af0a96",
+  "home-pilula-vestibular": {
+    "v": "e4b5a860",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
+  "home-pilula-vet-cartoes": {
+    "v": "5fceeb8b",
     "width": 1200,
     "height": 500,
     "widths": [

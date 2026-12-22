@@ -9,8 +9,8 @@
   "h1": "Marcas {quero-um-pet} com [[personalidade]], feitas em Barbacena {hora-da-corrida} para o Brasil.",
   "texto": "Sou Thiago Raphael, designer independente. Identidade visual, social media e direção de arte.",
   "pilulas": {
-    "quero-um-pet": ["home-pilula-quero-um-pet", "home-pilula-jaque-unhas", "home-pilula-animedic", "home-pilula-senna"],
-    "hora-da-corrida": ["home-pilula-hora-da-corrida", "home-pilula-bulldog", "home-pilula-th", "home-pilula-gato", "home-pilula-vet-padrao"]
+    "quero-um-pet": ["home-pilula-quero-um-pet", "home-pilula-jaque-unhas", "home-pilula-animedic", "home-pilula-senna", "home-pilula-selo-tr", "home-pilula-vet-cartoes", "home-pilula-pilotos-2026"],
+    "hora-da-corrida": ["home-pilula-hora-da-corrida", "home-pilula-vestibular", "home-pilula-th", "home-pilula-brasil", "home-pilula-gato", "home-pilula-jaque-cartao", "home-pilula-poster-tr"]
   },
   "faixa": ["Identidade visual", "Logotipo", "Papelaria", "Social media", "Direção de arte", "Manipulação"],
   "trabalhos": {
