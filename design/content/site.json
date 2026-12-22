@@ -11,7 +11,7 @@
     { "label": "Serviços", "href": "/#servicos" }
   ],
   "contato": { "label": "Vamos conversar", "href": "/#contato" },
-  "orcamento": { "label": "Pedir orçamento", "href": "https://thiagoraphael.com.br/links/" },
+  "orcamento": { "label": "Pedir orçamento", "href": "mailto:contato@thiagoraphael.com.br?subject=Pedido%20de%20or%C3%A7amento%20de%20design" },
   "instagram": { "label": "@thiagoraphael.dev", "href": "https://www.instagram.com/thiagoraphael.dev/" },
   "behance": { "label": "Behance", "href": "https://www.behance.net/thiago_raphael" },
   "legal": "© 2026 Thiago Raphael",
