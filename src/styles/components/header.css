@@ -100,10 +100,13 @@ html:not(.js) .nav-pills { flex-wrap: wrap; }
 .site-header--on-purple .nav-pills__home:not([aria-current]):hover,
 .site-header--on-purple .menu-toggle:hover { background: var(--tr-escuro); }
 
-/* 768–1023: logo + 4 pílulas apertam em 704 px. */
 .site-header__logo { flex: none; }
-/* 768–1023: logo vira o Th e as 5 pílulas ficam menores pra caber em 704 px. */
-@media (min-width: 768px) and (max-width: 1023px) {
+/* 768–1199: as 6 pílulas ficam menores. Abaixo de 1024 o logo também vira o Th. */
+@media (min-width: 768px) and (max-width: 1199px) {
   .nav-pills { gap: var(--space-2); }
   .nav-pill { height: 52px; padding: 0 var(--space-4); font-size: 20px; }
+}
+@media (min-width: 768px) and (max-width: 859px) {
+  .nav-pills { gap: 6px; }
+  .nav-pill { padding: 0 14px; font-size: 18px; }
 }

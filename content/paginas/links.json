@@ -5,6 +5,7 @@
   "itens": [
     { "titulo": "Pedir orçamento", "sub": "Me conte o projeto por e-mail", "href": "@orcamento", "cor": "lima" },
     { "titulo": "Portfólio", "sub": "thiagoraphael.com.br", "href": "/", "cor": "roxo" },
+    { "titulo": "Portfólio de design", "sub": "Marcas, campanhas e artes", "href": "https://design.thiagoraphael.com.br/", "cor": "azul" },
     { "titulo": "@podcast", "sub": "@podcast", "href": "@podcast", "cor": "rosa" },
     { "titulo": "@vlog", "sub": "@vlog", "href": "@vlog", "cor": "azul" },
     { "titulo": "Blog", "sub": "Tech, design e dados", "href": "/blog/", "cor": "superficie" },
