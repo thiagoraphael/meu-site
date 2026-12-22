@@ -3,6 +3,7 @@
   "nome": "Hora da Corrida",
   "tipo": "identidade",
   "titulo": "Hora da [[corrida]]",
+  "tituloSeo": "Hora da Corrida: marca e social media de F1 · Thiago Raphael",
   "descricao": "Identidade visual e social media da Hora da Corrida, página de Fórmula 1: símbolo, race weeks, autódromos, horários e a série de campeões.",
   "tags": ["Identidade visual", "Social media", "F1"],
   "cor": "#55E8FF",
@@ -11,6 +12,7 @@
     "formato": "cheia",
     "tags": "Identidade · Direção de arte · F1"
   },
+  "og": ["hdc-2025-raceweek-canada"],
   "texto": "Identidade visual da Hora da Corrida, página de Instagram sobre Fórmula 1 com horários das corridas, pilotos e autódromos. A marca precisava carregar o que prende o fã na F1: a precisão, a velocidade e a fração de segundo que decide uma corrida.",
   "ficha": [
     { "k": "Cliente", "v": "Hora da Corrida" },

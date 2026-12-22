@@ -3,7 +3,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const OBRIGATORIOS = ['ordem', 'nome', 'titulo', 'descricao', 'tags', 'cor', 'card', 'texto', 'ficha', 'secoes'];
+const OBRIGATORIOS = ['ordem', 'nome', 'titulo', 'tituloSeo', 'descricao', 'tags', 'cor', 'card', 'texto', 'ficha', 'secoes'];
 const COR = /^#[0-9A-F]{6}$/i;
 
 async function lerPasta(pasta) {
@@ -41,7 +41,7 @@ export async function lerConteudo(raiz) {
     const faltam = OBRIGATORIOS.filter((k) => c[k] === undefined || c[k] === '');
     if (faltam.length) { erros.push(`${onde}: falta ${faltam.join(', ')}`); continue; }
     [c.cor, c.corRotulo, c.corBloco].forEach((cor) => conferirCor(onde, cor));
-    conferir(onde, [c.card.img, ...c.secoes.flatMap((s) => (s.galeria || []).flat())]);
+    conferir(onde, [c.card.img, ...(c.og || []), ...c.secoes.flatMap((s) => (s.galeria || []).flat())]);
   }
   cases.sort((a, b) => a.ordem - b.ordem);
   cases.forEach((c, i) => {
@@ -50,8 +50,8 @@ export async function lerConteudo(raiz) {
   });
 
   const { home, 'artes-pessoais': artes } = paginas;
-  conferir('paginas/home.json', [...Object.values(home.pilulas), ...home.arte.galeria, home.sobre.img]);
-  conferir('paginas/artes-pessoais.json', artes.galeria.flat());
+  conferir('paginas/home.json', [...Object.values(home.pilulas), ...home.arte.galeria, ...home.og.imagens, home.sobre.img]);
+  conferir('paginas/artes-pessoais.json', [...artes.og, ...artes.galeria.flat()]);
   conferirCor('paginas/artes-pessoais.json', artes.cor);
 
   if (erros.length) throw new Error(`Conteúdo com problema:\n- ${erros.join('\n- ')}`);

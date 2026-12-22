@@ -2,6 +2,7 @@ import { html, raw, toString } from '../../../src/lib/html.mjs';
 import { imageUrl } from '../../../src/components/Picture.mjs';
 import { Marquee } from '../../../src/components/Marquee.mjs';
 import { titulo } from '../lib/titulo.mjs';
+import { dadosHome } from '../lib/dados.mjs';
 import { Page } from '../components/Page.mjs';
 import { Imagem } from '../components/Galeria.mjs';
 
@@ -29,7 +30,7 @@ export default function home(ctx) {
 
   return [{
     path: '/',
-    html: Page(ctx, { title: c.titulo, description: c.descricao, path: '/' }, html`
+    html: Page(ctx, { title: c.titulo, description: c.descricao, path: '/', ogAlt: `${c.titulo}: mosaico com quatro trabalhos`, jsonLd: dadosHome(ctx) }, html`
 <section class="d-hero container">
   <p class="d-rotulo">${c.rotulo}</p>
   <h1 class="display d-hero__titulo">${comPilulas(titulo(c.h1, { accent: 'lima' }), c.pilulas)}</h1>

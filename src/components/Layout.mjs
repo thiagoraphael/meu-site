@@ -26,7 +26,7 @@ export function Document(ctx, meta, body) {
 <meta name="description" content="${description}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="${meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
-<meta name="author" content="${site.nome}">
+<meta name="author" content="${site.autor?.nome || site.nome}">
 <meta name="theme-color" content="#1A1A1A">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">

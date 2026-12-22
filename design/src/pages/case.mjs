@@ -1,6 +1,7 @@
 // Uma página por arquivo em content/cases/.
 import { html, plain } from '../../../src/lib/html.mjs';
 import { titulo } from '../lib/titulo.mjs';
+import { dadosCase } from '../lib/dados.mjs';
 import { Page } from '../components/Page.mjs';
 import { Abertura, Bloco } from '../components/Abertura.mjs';
 import { Galeria } from '../components/Galeria.mjs';
@@ -16,13 +17,17 @@ function Secao(ctx, s, primeira) {
 }
 
 export default function cases(ctx) {
-  return ctx.cases.map((c) => ({
-    path: c.url,
-    html: Page(ctx, { title: `${c.nome} · Design por Thiago Raphael`, description: c.descricao, path: c.url }, html`
+  return ctx.cases.map((c) => {
+    const og = `/og/${c.slug}.jpg`;
+    return {
+      path: c.url,
+      imagens: c.secoes.flatMap((s) => (s.galeria || []).flat()),
+      html: Page(ctx, { title: c.tituloSeo, description: c.descricao, path: c.url, og, ogAlt: `Capa do case ${c.nome}`, type: 'article', jsonLd: dadosCase(ctx, c, og) }, html`
 <article style="--cor:${c.cor};--cor-rotulo:${c.corRotulo || c.cor}">
 ${Abertura({ rotulo: [`Case ${String(c.ordem).padStart(2, '0')}`, ...c.tags].join(' · '), h1: c.titulo, texto: c.texto, ficha: c.ficha })}
 ${c.secoes.map((s, i) => Secao(ctx, s, i === 0))}
 </article>
 ${Bloco({ href: c.proximo.url, rotulo: 'Próximo case →', nome: c.proximo.nomeCurto || c.proximo.nome, cor: c.proximo.corBloco || c.proximo.cor })}`),
-  }));
+    };
+  });
 }

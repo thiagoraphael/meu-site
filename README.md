@@ -63,6 +63,8 @@ Conteúdo do design, tudo em `design/content/`:
 | `imagens.json` | Descrição (alt) de cada imagem |
 | `site.json` | Menu, links e rodapé |
 
+Mudou um título ou o campo `og` de um case? Gere as capas de compartilhamento de novo: `cd tools && npm run og:design`.
+
 Na `galeria`, cada lista é uma linha e a quantidade de nomes é a quantidade de imagens lado a lado. Destaque em Velzyland: `[[palavra]]`. O build para e avisa se uma imagem não existir ou estiver sem descrição.
 
 Enquanto `design/content/site.json` tiver `"publicado": false`, as páginas saem com `noindex`.

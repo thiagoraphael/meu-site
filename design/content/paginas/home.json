@@ -1,6 +1,10 @@
 {
-  "titulo": "Thiago Raphael · Identidade visual e direção de arte",
+  "titulo": "Designer em Barbacena, MG: identidade visual · Thiago Raphael",
   "descricao": "Portfólio de design de Thiago Raphael: identidade visual, social media e direção de arte em Barbacena, MG, para todo o Brasil.",
+  "og": {
+    "titulo": "Marcas com [[personalidade]]",
+    "imagens": ["jaque-post-com-estrelas", "vet-cadernos-laranja-empilhados", "qp-icone-do-app-no-celular", "arte-senna"]
+  },
   "rotulo": "Identidade visual · Direção de arte · Barbacena, MG",
   "h1": "Marcas {quero-um-pet} com [[personalidade]], feitas em Barbacena {hora-da-corrida} para o Brasil.",
   "texto": "Sou Thiago Raphael, designer independente. Identidade visual, social media e direção de arte.",

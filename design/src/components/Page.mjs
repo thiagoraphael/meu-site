@@ -19,7 +19,7 @@ function Footer(site) {
 
 export function Page(ctx, meta, conteudo) {
   const noindex = meta.noindex || !ctx.site.publicado;
-  return Document(ctx, { ...meta, noindex }, html`${Header(ctx.site)}
+  return Document(ctx, { og: '/og/home.jpg', ...meta, noindex }, html`${Header(ctx.site)}
 <main id="conteudo" tabindex="-1">${conteudo}</main>
 ${Footer(ctx.site)}`);
 }

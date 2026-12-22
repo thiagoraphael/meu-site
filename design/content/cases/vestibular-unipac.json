@@ -3,6 +3,7 @@
   "nome": "Vestibular FUPAC·UNIPAC",
   "tipo": "campanha",
   "titulo": "Vestibular [[2025.01]]",
+  "tituloSeo": "Vestibular FUPAC·UNIPAC: campanha 2025.01 · Thiago Raphael",
   "descricao": "Campanha do Vestibular 2025.01 do Grupo FUPAC·UNIPAC: conceito, key visual, stories, posts por curso e mídia exterior.",
   "tags": ["Campanha", "Social media", "OOH"],
   "cor": "#FF7A2F",
@@ -11,6 +12,7 @@
     "formato": "cheia",
     "tags": "Campanha · Social media · OOH"
   },
+  "og": ["vestibular-para-ser-publicitario"],
   "texto": "Campanha do Vestibular 2025.01 do Grupo FUPAC·UNIPAC. O conceito \"A jornada começa aqui\" vira jogo de palavras com cada curso: a jornada para ser dentista, advogado, agrônomo. Quatro cores combinadas entre si, recortes de borda irregular e um personagem diferente em cada peça mantêm a campanha variada sem perder a unidade.",
   "ficha": [
     { "k": "Cliente", "v": "Grupo FUPAC·UNIPAC" },

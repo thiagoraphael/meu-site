@@ -6,7 +6,8 @@
   "scripts": {
     "images": "node images.mjs",
     "images:design": "node images-design.mjs",
-    "og": "node og.mjs"
+    "og": "node og.mjs",
+    "og:design": "node og-design.mjs"
   },
   "devDependencies": {
     "playwright": "1.48.2",

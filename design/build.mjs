@@ -8,7 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { toString } from '../src/lib/html.mjs';
 import { validarPagina } from '../src/lib/validar.mjs';
-import { useImages } from '../src/components/Picture.mjs';
+import { useImages, imageUrl } from '../src/components/Picture.mjs';
 import { lerConteudo } from './src/lib/conteudo.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -23,7 +23,7 @@ useImages(imagens);
 // ---------- Assets ----------
 await rm(OUT, { recursive: true, force: true });
 await mkdir(join(OUT, 'assets/css'), { recursive: true });
-for (const p of ['assets/fonts', 'assets/logos', 'assets/icons', 'og/default.png']) {
+for (const p of ['assets/fonts', 'assets/logos', 'assets/icons']) {
   await cp(join(DEV, 'public', p), join(OUT, p), { recursive: true });
 }
 if (existsSync(join(HERE, 'public'))) await cp(join(HERE, 'public'), OUT, { recursive: true });
@@ -69,12 +69,25 @@ for (const [de, out] of paths) {
   }
 }
 
+// Título e descrição que o Google corta, e capa de compartilhamento que não existe, também derrubam o build.
+for (const [de, out] of paths) {
+  const [, t] = out.match(/<title>(.*?)<\/title>/);
+  const [, d] = out.match(/<meta name="description" content="(.*?)">/);
+  const [, og] = out.match(/<meta property="og:image" content="(.*?)">/);
+  if (t.length > 62) throw new Error(`${de}: título com ${t.length} caracteres (máximo 62)`);
+  if (d.length > 160) throw new Error(`${de}: descrição com ${d.length} caracteres (máximo 160)`);
+  if (!existsSync(join(OUT, new URL(og).pathname))) throw new Error(`${de}: falta a capa ${new URL(og).pathname}. Rode: cd tools && npm run og:design`);
+}
+
 // ---------- SEO ----------
 // Enquanto site.json tiver "publicado": false, nada é indexado.
 const abs = (p) => new URL(p, site.url).href;
 if (site.publicado) {
-  const urls = rotas.filter((r) => !r.noindex && r.path.endsWith('/')).map((r) => `  <url><loc>${abs(r.path)}</loc></url>`);
-  await writeFile(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+  const urls = rotas.filter((r) => !r.noindex && r.path.endsWith('/')).map((r) => {
+    const fotos = [...new Set(r.imagens || [])].map((n) => `<image:image><image:loc>${abs(imageUrl(n, 1600, 'avif'))}</image:loc></image:image>`);
+    return `  <url><loc>${abs(r.path)}</loc>${fotos.join('')}</url>`;
+  });
+  await writeFile(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
 }
 await writeFile(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n${site.publicado ? `\nSitemap: ${abs('/sitemap.xml')}\n` : ''}`);
 

@@ -3,6 +3,7 @@
   "nome": "Pós-Graduação",
   "tipo": "campanha",
   "titulo": "Pós-[[graduação]]",
+  "tituloSeo": "Pós-Graduação FUPAC·UNIPAC: campanha · Thiago Raphael",
   "descricao": "Campanha de Pós-Graduação do Grupo FUPAC·UNIPAC: key visual, paleta, posts, cartazes e outdoor.",
   "tags": ["Campanha", "Social media", "OOH"],
   "cor": "#FFB547",
@@ -11,6 +12,7 @@
     "formato": "meia",
     "tags": "Campanha · Social media"
   },
+  "og": ["pos-post-rosa"],
   "texto": "Campanha de Pós-Graduação do Grupo FUPAC·UNIPAC. O mote \"Leve sua jornada ao próximo nível\" ganhou fotos em preto e branco recortadas sobre cores chapadas com raios, e títulos em faixas de borda rasgada. Cada cor da paleta virou uma peça, o que deixa o feed variado com o mesmo sistema.",
   "ficha": [
     { "k": "Cliente", "v": "Grupo FUPAC·UNIPAC" },
