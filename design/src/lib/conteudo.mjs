@@ -50,7 +50,7 @@ export async function lerConteudo(raiz) {
   });
 
   const { home, 'artes-pessoais': artes } = paginas;
-  conferir('paginas/home.json', [...Object.values(home.pilulas), ...home.arte.galeria, ...home.og.imagens, home.sobre.img]);
+  conferir('paginas/home.json', [...Object.values(home.pilulas).flat(), ...home.arte.galeria, ...home.og.imagens, home.sobre.img]);
   conferir('paginas/artes-pessoais.json', [...artes.og, ...artes.galeria.flat()]);
   conferirCor('paginas/artes-pessoais.json', artes.cor);
 

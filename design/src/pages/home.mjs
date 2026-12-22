@@ -7,8 +7,11 @@ import { Page } from '../components/Page.mjs';
 import { Imagem } from '../components/Galeria.mjs';
 
 // "{quero-um-pet}" no h1 vira a pílula com o símbolo da marca. É enfeite: o alt vazio mantém a frase limpa pro leitor de tela.
-const comPilulas = (texto, pilulas) => raw(toString(texto).replace(/\{([\w-]+)\}/g, (_, k) =>
-  toString(html`<img class="d-pilula" src="${imageUrl(pilulas[k], 720, 'webp')}" alt="" width="120" height="50">`)));
+// Só a primeira imagem vai no HTML. As outras ficam em data-troca e o design.js carrega depois da página.
+const comPilulas = (texto, pilulas) => raw(toString(texto).replace(/\{([\w-]+)\}/g, (_, k) => {
+  const [primeira, ...outras] = pilulas[k].map((x) => imageUrl(x, 440, 'webp'));
+  return toString(html`<span class="d-pilula" data-troca="${outras.join(' ')}"><img src="${primeira}" alt="" width="120" height="50"></span>`);
+}));
 
 function Card(ctx, c) {
   const cheia = c.card.formato === 'cheia';

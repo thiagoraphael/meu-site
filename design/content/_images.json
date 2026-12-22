@@ -1945,6 +1945,42 @@
       800
     ]
   },
+  "home-pilula-animedic": {
+    "v": "6f5e05de",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
+  "home-pilula-bulldog": {
+    "v": "2d2672f1",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
+  "home-pilula-gato": {
+    "v": "117ec79c",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
   "home-pilula-hora-da-corrida": {
     "v": "227ae6ff",
     "width": 1200,
@@ -1957,8 +1993,56 @@
       440
     ]
   },
+  "home-pilula-jaque-unhas": {
+    "v": "9dee9c3e",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
   "home-pilula-quero-um-pet": {
     "v": "d0de2b92",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
+  "home-pilula-senna": {
+    "v": "6311885e",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
+  "home-pilula-th": {
+    "v": "f4a61c9f",
+    "width": 1200,
+    "height": 500,
+    "widths": [
+      220,
+      440
+    ],
+    "webp": [
+      440
+    ]
+  },
+  "home-pilula-vet-padrao": {
+    "v": "23af0a96",
     "width": 1200,
     "height": 500,
     "widths": [
