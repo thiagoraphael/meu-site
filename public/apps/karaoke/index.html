@@ -104,6 +104,21 @@
   .file { position: relative; display: grid; place-items: center; min-height: 48px; border-radius: 12px; font-weight: 700; background: var(--white); color: var(--deep); cursor: pointer; }
   .file input { position: absolute; opacity: 0; inset: 0; width: 100%; }
   .file:focus-within { outline: 3px solid var(--mint); outline-offset: 2px; }
+  .file.alt { background: transparent; color: var(--white); box-shadow: inset 0 0 0 2px var(--line); }
+  .hint { color: var(--soft); margin: -.4rem 0 1rem; }
+  #profile label[for] { font-weight: 700; }
+  #profile input[type=text] { margin-top: .4rem; }
+  #me { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 0; padding: .55rem .75rem; margin-bottom: 1rem;
+    background: var(--deep); color: var(--white); border-radius: 14px; text-align: left; font-weight: 600; }
+  #me .frame, .singer .frame { width: 44px; flex: none; }
+  #me span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  #me em { font-style: normal; color: var(--soft); font-weight: 700; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+  .singer { display: flex; align-items: center; gap: .75rem; background: var(--blue); border-radius: 14px; padding: .6rem .75rem; margin-bottom: .5rem; }
+  .singer div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .singer b { display: block; }
+  .singer .quiet { min-height: 40px; padding: .3rem .8rem; }
+  .eyebrow { color: var(--soft); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .4rem; }
+  #skip.armed { background: var(--pink); color: var(--night); box-shadow: none; }
   #voteFace .frame { width: 130px; margin: 0 auto 1rem; }
   #vote { text-align: center; }
   #grades { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
@@ -126,6 +141,7 @@
 </section>
 <p id="connection" role="status">Procurando a TV.</p>
 <main id="room" hidden>
+  <button id="me" type="button"></button>
   <p id="turn" hidden></p>
   <section id="now" hidden>
     <div class="who"><span id="nowFace"></span><div><small id="nowLabel">Cantando agora</small><strong id="nowSinger"></strong><span id="nowTitle"></span></div></div>
@@ -137,6 +153,7 @@
   </section>
 
   <h2>Fila</h2>
+  <p class="hint">A fila alterna os cantores. Quem pede várias músicas espera a vez dos outros.</p>
   <ol id="queue"></ol>
   <button id="queueMore" class="quiet wide" type="button" aria-expanded="false" hidden></button>
 
@@ -177,22 +194,34 @@
   <section id="rankingBox" hidden><h2>Melhores notas</h2><ol id="ranking"></ol></section>
 </main>
 
-<dialog id="add" aria-labelledby="addTitle">
-  <h2 id="addTitle"></h2>
-  <form id="addForm">
-    <label for="singer">Quem vai cantar</label>
-    <input type="text" id="singer" maxlength="30" autocomplete="off" required>
+<dialog id="profile" aria-labelledby="profileTitle">
+  <h2 id="profileTitle">Quem é você?</h2>
+  <p class="hint">Fica salvo neste celular. É só preencher uma vez.</p>
+  <form id="profileForm">
+    <label for="singer">Seu nome</label>
+    <input type="text" id="singer" maxlength="30" autocomplete="nickname" required>
     <div class="selfie">
       <div id="selfieFace"></div>
       <div>
-        <label class="file"><span id="selfieLabel">Tirar selfie</span><input type="file" id="selfie" accept="image/*" capture="user"></label>
-        <button id="noPhoto" class="quiet" type="button">Ir sem foto</button>
+        <label class="file"><span>Tirar selfie</span><input type="file" id="selfieCamera" accept="image/*" capture="user"></label>
+        <label class="file alt"><span>Escolher da galeria</span><input type="file" id="selfieGallery" accept="image/*"></label>
+        <button id="noPhoto" class="quiet" type="button">Ficar sem foto</button>
       </div>
     </div>
-    <button class="wide" id="confirm">Colocar na fila</button>
-    <button class="quiet wide" type="button" id="cancel">Voltar</button>
-    <p id="addMessage" class="message error" role="alert"></p>
+    <button class="wide" id="saveProfile">Salvar</button>
+    <button class="quiet wide" type="button" id="profileCancel">Agora não</button>
+    <p id="profileMessage" class="message error" role="alert"></p>
   </form>
+</dialog>
+
+<dialog id="add" aria-labelledby="addTitle">
+  <p class="eyebrow">Colocar na fila</p>
+  <h2 id="addTitle"></h2>
+  <div class="singer"><span id="addFace"></span><div><small>Quem canta</small><b id="addName"></b></div>
+    <button type="button" class="quiet" id="changeProfile">Trocar</button></div>
+  <button class="wide" type="button" id="confirm">Colocar na fila</button>
+  <button class="quiet wide" type="button" id="cancel">Voltar</button>
+  <p id="addMessage" class="message error" role="alert"></p>
 </dialog>
 
 <dialog id="vote" aria-labelledby="voteTitle">
@@ -200,6 +229,7 @@
   <h2 id="voteTitle"></h2>
   <div id="grades" role="group" aria-label="Nota de 1 a 10"></div>
   <p id="voteMessage" class="message" role="status"></p>
+  <button class="quiet wide" type="button" id="noVote">Agora não</button>
 </dialog>
 
 <p id="toast" class="off" role="status"></p>
@@ -214,7 +244,6 @@ let state;
 let guest;
 let channel = '';
 let chosen;          // música que está sendo adicionada
-let photo = null;
 let found = [];
 let myTurn = null;
 let shown = 0;
@@ -227,7 +256,35 @@ const store = {
 const device = store.get('device') || randomId();
 store.set('device', device);
 const mine = new Set(store.get('songs', []));
-const photos = store.get('photos', {});
+
+// Perfil de quem usa este celular: nome e foto ficam salvos aqui e são reaproveitados em toda música.
+// A foto fica guardada inteira, porque o id dela só vale na TV para onde ela foi enviada.
+const profile = store.get('profile', null) || { name: store.get('singer', ''), image: null, photoId: null };
+const saveProfile = () => {
+  try {
+    localStorage.setItem('profile', JSON.stringify(profile));
+  } catch {
+    // Sem espaço no aparelho, a foto fica só nesta visita, mas o nome continua salvo.
+    store.set('profile', { ...profile, image: null, photoId: null });
+  }
+};
+
+// Garante que a TV tem a foto do perfil e devolve o id dela.
+async function profilePhoto() {
+  if (!profile.image) return null;
+  if (pictures.has(profile.photoId)) return profile.photoId;
+  const { id } = await send('photo', { image: profile.image });
+  pictures.set(id, profile.image);
+  profile.photoId = id;
+  saveProfile();
+  return id;
+}
+// Para desenhar a moldura: a foto do perfil vale mesmo antes de ir para a TV.
+const face = (name, image) => {
+  if (!image) return frame(name, null);
+  pictures.set('perfil', image);
+  return frame(name, 'perfil');
+};
 
 function say(id, text, isError = false) {
   $(id).textContent = text;
@@ -329,65 +386,86 @@ $('linkForm').addEventListener('submit', (event) => {
   openAdd(/^https?:/i.test(match) ? match : `https://${match}`, $('linkTitle').value.trim());
 });
 
-// ---------- Entrar na fila ----------
+// ---------- Perfil ----------
 
-// Selfies de outra festa não existem nesta TV.
-const savedPhoto = () => {
-  const id = photos[$('singer').value.trim()];
-  return pictures.has(id) ? id : null;
+let draftImage = null;  // foto escolhida no formulário, antes de salvar
+let afterProfile = null; // o que fazer depois de salvar (abrir a música escolhida)
+
+function renderMe() {
+  $('me').replaceChildren(face(profile.name || '?', profile.image),
+    el('span', { textContent: profile.name ? `Você: ${profile.name}` : 'Diga seu nome e tire uma selfie' }),
+    el('em', { textContent: profile.name ? 'Editar' : 'Começar' }));
+  $('me').setAttribute('aria-label', profile.name ? `Editar seu perfil, ${profile.name}` : 'Criar seu perfil');
+}
+const renderDraft = () => {
+  $('selfieFace').replaceChildren(face($('singer').value || '?', draftImage));
+  $('noPhoto').hidden = !draftImage;
 };
 
-function renderSelfie() {
-  $('selfieFace').replaceChildren(frame($('singer').value, photo));
-  $('selfieLabel').textContent = photo ? 'Trocar selfie' : 'Tirar selfie';
-  $('noPhoto').hidden = !photo;
+function openProfile(then = null) {
+  afterProfile = then;
+  $('singer').value = profile.name;
+  draftImage = profile.image;
+  say('profileMessage', '', true);
+  renderDraft();
+  $('profile').showModal();
 }
+$('me').addEventListener('click', () => openProfile());
+$('singer').addEventListener('input', renderDraft);
+$('noPhoto').addEventListener('click', () => { draftImage = null; renderDraft(); });
+$('profileCancel').addEventListener('click', () => { afterProfile = null; $('profile').close(); });
+for (const id of ['selfieCamera', 'selfieGallery']) {
+  $(id).addEventListener('change', async ({ target }) => {
+    if (!target.files[0]) return;
+    try {
+      draftImage = await readPhoto(target.files[0]);
+      say('profileMessage', '', true);
+    } catch (e) { say('profileMessage', e.message, true); }
+    target.value = '';
+    renderDraft();
+  });
+}
+$('profileForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = $('singer').value.trim();
+  if (!name) return say('profileMessage', 'Diga seu nome.', true);
+  if (draftImage !== profile.image) profile.photoId = null;
+  Object.assign(profile, { name, image: draftImage });
+  saveProfile();
+  renderMe();
+  $('profile').close();
+  const then = afterProfile;
+  afterProfile = null;
+  then?.();
+});
 
+// ---------- Entrar na fila ----------
+
+function showAdd() {
+  $('addTitle').textContent = chosen.title || 'Vídeo do link';
+  $('addFace').replaceChildren(face(profile.name, profile.image));
+  $('addName').textContent = profile.name;
+  say('addMessage', '', true);
+  $('add').showModal();
+  $('confirm').focus();
+}
 function openAdd(video, title) {
   chosen = { video, title };
-  $('addTitle').textContent = title || 'Vídeo do link';
-  $('singer').value = store.get('singer', '');
-  photo = savedPhoto();
-  say('addMessage', '', true);
-  renderSelfie();
-  $('add').showModal();
+  if (profile.name) showAdd();
+  else openProfile(showAdd);
 }
-$('singer').addEventListener('input', () => {
-  // Cada nome guarda a própria selfie, para quem divide o celular.
-  const saved = savedPhoto();
-  if (saved) photo = saved;
-  else if (Object.values(photos).includes(photo)) photo = null;
-  renderSelfie();
-});
-$('noPhoto').addEventListener('click', () => { photo = null; renderSelfie(); });
+$('changeProfile').addEventListener('click', () => { $('add').close(); openProfile(showAdd); });
 $('cancel').addEventListener('click', () => $('add').close());
-$('selfie').addEventListener('change', async ({ target }) => {
-  if (!target.files[0]) return;
-  $('confirm').disabled = true;
-  $('selfieLabel').textContent = 'Enviando';
-  try {
-    const image = await readPhoto(target.files[0]);
-    photo = (await send('photo', { image })).id;
-    pictures.set(photo, image);
-    say('addMessage', '', true);
-  } catch (e) { say('addMessage', e.message, true); }
-  target.value = '';
-  $('confirm').disabled = false;
-  renderSelfie();
-});
 
-$('addForm').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const singer = $('singer').value.trim();
+$('confirm').addEventListener('click', async () => {
   $('confirm').disabled = true;
+  $('confirm').textContent = 'Enviando';
   try {
-    const song = await send('add', { singer, photo, ...chosen });
+    let photo = null;
+    try { photo = await profilePhoto(); } catch { /* sem a foto, a música entra mesmo assim */ }
+    const song = await send('add', { singer: profile.name, photo, ...chosen });
     mine.add(song.id);
     store.set('songs', [...mine].slice(-50));
-    store.set('singer', singer);
-    if (photo) photos[singer] = photo;
-    else delete photos[singer];
-    store.set('photos', photos);
     $('add').close();
     $('link').value = $('linkTitle').value = '';
     $('query').value = '';
@@ -397,7 +475,10 @@ $('addForm').addEventListener('submit', async (event) => {
     toast(position ? `Entrou na fila, na posição ${position}.` : 'Entrou na fila. Já é a sua vez!');
   } catch (e) {
     say('addMessage', e.message, true);
-  } finally { $('confirm').disabled = false; }
+  } finally {
+    $('confirm').disabled = false;
+    $('confirm').textContent = 'Colocar na fila';
+  }
 });
 
 // ---------- Votação ----------
@@ -428,12 +509,13 @@ function renderVote() {
   }
   if (!open) $('vote').close();
 }
+$('noVote').addEventListener('click', () => $('vote').close());
 
 // ---------- Efeitos ----------
 
 const sendEffect = async (type, message) => {
   try {
-    await send('effect', { type, message, from: store.get('singer', '') });
+    await send('effect', { type, message, from: profile.name });
     say('effectMessage', '');
     toast('Foi para a TV.');
     return true;
@@ -489,7 +571,23 @@ function renderTurn() {
 // ---------- Fila e festa ----------
 
 $('pause').addEventListener('click', () => command('pause', { paused: !state.paused }));
-$('skip').addEventListener('click', () => state.current && command('next', { id: state.current.id }));
+// Pular pede um segundo toque, para ninguém cortar a música de outra pessoa sem querer.
+$('skip').addEventListener('click', ({ currentTarget: button }) => {
+  if (!state.current) return;
+  if (button.dataset.armed !== state.current.id) {
+    button.dataset.armed = state.current.id;
+    button.classList.add('armed');
+    button.textContent = 'Toque de novo para pular';
+    clearTimeout(button.timer);
+    button.timer = setTimeout(() => { delete button.dataset.armed; button.classList.remove('armed'); button.textContent = 'Pular'; }, 4000);
+    return;
+  }
+  clearTimeout(button.timer);
+  delete button.dataset.armed;
+  button.classList.remove('armed');
+  button.textContent = 'Pular';
+  command('next', { id: state.current.id });
+});
 $('cakeButton').addEventListener('click', () => {
   const next = { lit: 'blown', blown: null }[state.cake];
   command('cake', { cake: state.cake ? next : 'lit' });
@@ -553,13 +651,17 @@ $('codeForm').addEventListener('submit', (event) => {
 });
 addEventListener('hashchange', () => location.reload());
 
+renderMe();
 const code = cleanCode(location.hash);
 if (code.length === 5) {
   guest = new Guest(code, device, {
     onState(next) {
+      const first = !state;
       state = next;
       $('room').hidden = false;
       render();
+      // Na primeira vez neste celular, já pergunta o nome e a selfie.
+      if (first && !profile.name && !document.querySelector('dialog[open]')) openProfile();
     },
     onStatus(online, reason) {
       $('connection').hidden = online;

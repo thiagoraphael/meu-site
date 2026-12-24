@@ -20,11 +20,13 @@ Base funcional, em HTML, CSS e JavaScript puros, sem etapa de build. Já está d
 | Função | Situação |
 |---|---|
 | Sala por QR code ou código de 5 letras | Pronto |
-| Fila, pausar, pular e tirar música | Pronto |
+| Fila, pausar, pular e tirar música | Pronto. Pular pede dois toques. Só quem pediu vê o botão de tirar |
+| Fila justa: alterna os cantores pelo nome | Pronto (`fairIndex` em `sala.js`) |
+| Perfil salvo no celular: nome e foto, da câmera ou da galeria | Pronto |
 | Busca no catálogo, com filtro por canal | Pronto, 5.529 músicas geradas em 24/12/2026. Yellow Voice (100) e Sing King (103) vieram pequenos: conferir |
 | Colar link do YouTube | Pronto |
 | Selfie por cantor, com mural na TV | Pronto |
-| Nota da plateia, nota surpresa ou sem nota | Pronto |
+| Sem nota (padrão), nota da plateia ou nota surpresa | Pronto |
 | Ranking da festa | Pronto |
 | Aniversário e hora do parabéns | Pronto |
 | Efeitos: confete, corações, fogos, fogo, luzes, aplausos, buzina e recado | Pronto |
@@ -85,6 +87,9 @@ A versão anterior, fora do site, fica em `Documents/karaoke/` (inclusive a prim
 - `device` vazio ou `'tv'` é recusado na conexão: `'tv'` é reservado à própria TV e liberaria `reset` e os outros comandos exclusivos.
 
 ## Decisões que devem ser mantidas
+
+- **Perfil no celular.** Nome e foto ficam em `localStorage.profile`, com a imagem inteira, porque o id da foto só vale na TV que a recebeu. Antes de cada música o celular confere se a TV tem a foto e reenvia se for preciso. A foto do perfil vai para a TV só quando a pessoa coloca uma música.
+- **Fila justa.** Cada música entra antes da primeira música de uma "rodada" maior que a sua. A rodada é quantas músicas a pessoa já tem na frente, contando a que está cantando. Nomes iguais sem acento e sem maiúscula contam como a mesma pessoa.
 
 1. **Chave do YouTube fora do site.** Ela fica no `.env` e só o script usa. Nunca coloque no HTML nem no Git.
 2. **Nada por cima do player do YouTube.** As regras do player embutido não permitem. Por isso, num efeito, o vídeo encolhe e a festa aparece em volta. Também não baixe nem extraia áudio.
