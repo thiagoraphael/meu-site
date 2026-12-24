@@ -20,7 +20,7 @@ export function searchCatalog(q, channel) {
   const words = normalize(q).split(' ').filter(Boolean);
   if (!words.length) {
     const picks = new Set();
-    while (picks.size < Math.min(12, pool.length)) picks.add(pool[Math.floor(Math.random() * pool.length)]);
+    while (picks.size < Math.min(6, pool.length)) picks.add(pool[Math.floor(Math.random() * pool.length)]);
     return { total: pool.length, items: [...picks] };
   }
   const phrase = ` ${words.join(' ')}`;
