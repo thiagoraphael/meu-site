@@ -43,7 +43,7 @@
   #turn { background: var(--mint); color: var(--night); border-radius: 14px; padding: .9rem 1rem; font-weight: 800; margin-bottom: 1rem; }
   a.wide { display: grid; place-items: center; min-height: 48px; border-radius: 12px; box-shadow: inset 0 0 0 2px var(--line); color: var(--white); font-weight: 700; text-decoration: none; }
   #effects { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
-  #effects button { min-height: 64px; padding: .4rem .2rem; font: var(--display-weight) .98rem/1.1 var(--display); color: var(--night); }
+  #effects button { min-height: 56px; padding: .4rem .2rem; font-weight: 800; font-size: .95rem; line-height: 1.1; color: var(--night); }
   #effects button:nth-child(4n+1) { background: var(--pink); }
   #effects button:nth-child(4n+2) { background: var(--yellow); }
   #effects button:nth-child(4n+3) { background: var(--mint); }
@@ -67,6 +67,10 @@
   li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   li img { width: 104px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; flex: none; }
   li .frame { width: 52px; flex: none; }
+  #queue small, #ranking small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .yours { display: inline-block; margin-left: .4rem; padding: 0 .45rem; border-radius: 6px; background: var(--mint); color: var(--night); font-size: .75rem; font-weight: 800; vertical-align: 2px; }
+  #queueMore { margin-top: .25rem; }
+  .pos { width: 1.6rem; flex: none; text-align: center; font: var(--display-weight) 1.3rem var(--display); color: var(--soft); }
   .song { width: 100%; display: flex; align-items: center; gap: .75rem; padding: 0; background: none; color: inherit; text-align: left; font-weight: 600; border-radius: 8px; }
   .song > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .points { font: var(--display-weight) 1.7rem var(--display); color: var(--yellow); }
@@ -81,9 +85,18 @@
   #birthday svg { width: 92px; flex: none; }
   #birthday h2 { margin: 0 0 .6rem; }
   #birthday button { background: var(--night); color: var(--white); }
+  :root[data-tema="gotico"] #birthday { background: var(--deep); color: var(--white); box-shadow: inset 0 0 0 2px var(--pink); }
+  :root[data-tema="gotico"] #birthday h2 { color: var(--yellow); }
+  :root[data-tema="gotico"] #birthday button { background: var(--pink); color: var(--night); }
+  :root[data-tema="gotico"] body > .morcegos { opacity: .55; }
 
   dialog { border: 0; padding: 1.5rem 1.25rem 2rem; background: var(--deep); color: var(--white); width: 100%; max-width: 36rem; margin: auto auto 0; border-radius: 24px 24px 0 0; max-height: 94dvh; }
   dialog::backdrop { background: rgb(7 11 63 / .75); }
+  :root[data-tema="gotico"] dialog::backdrop { background: rgb(4 2 8 / .8); }
+  #toast { position: fixed; left: 1rem; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 5; max-width: 34rem; margin: 0 auto;
+    padding: .9rem 1rem; border-radius: 14px; background: var(--mint); color: var(--night); font-weight: 800; box-shadow: 0 10px 30px rgb(0 0 0 / .45);
+    transition: opacity .25s, transform .25s; }
+  #toast.off { opacity: 0; transform: translateY(1rem); pointer-events: none; }
   dialog h2 { margin: 0 0 1rem; font-size: 1.6rem; overflow-wrap: anywhere; }
   .selfie { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; }
   .selfie .frame { width: 116px; }
@@ -94,7 +107,7 @@
   #voteFace .frame { width: 130px; margin: 0 auto 1rem; }
   #vote { text-align: center; }
   #grades { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
-  #grades button { font: var(--display-weight) 1.5rem var(--display); min-height: 60px; padding: 0; background: var(--blue); color: var(--white); }
+  #grades button { font: var(--display-weight) 1.5rem var(--display); min-height: 60px; padding: 0; background: var(--blue); color: var(--white); box-shadow: inset 0 0 0 2px var(--line); }
   #grades [aria-pressed=true] { background: var(--yellow); color: var(--deep); }
 </style>
 </head>
@@ -105,7 +118,7 @@
   <a class="big" href="tv/">Abrir na TV ou no notebook</a>
   <form id="codeForm">
     <label for="code">Já tem uma festa aberta? Digite o código da TV</label>
-    <input type="text" id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <input type="text" id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" required>
     <button class="wide">Entrar na festa</button>
   </form>
   <small>Sem cadastro. As selfies passam direto do celular para a TV e não ficam em servidor.</small>
@@ -123,6 +136,11 @@
     </div>
   </section>
 
+  <h2>Fila</h2>
+  <ol id="queue"></ol>
+  <button id="queueMore" class="quiet wide" type="button" aria-expanded="false" hidden></button>
+
+  <h2>Escolha a música</h2>
   <div class="tabs" role="tablist" aria-label="Como escolher a música">
     <button role="tab" id="tabSearch" aria-controls="panelSearch" aria-selected="true">Buscar música</button>
     <button role="tab" id="tabLink" aria-controls="panelLink" aria-selected="false">Colar link</button>
@@ -150,9 +168,6 @@
   <div id="effects"></div>
   <form id="noteForm"><input type="text" id="note" maxlength="60" placeholder="Escreva um recado" aria-label="Recado para a TV" autocomplete="off"><button>Mandar</button></form>
   <p id="effectMessage" class="message" role="status"></p>
-
-  <h2>Fila</h2>
-  <ol id="queue"></ol>
 
   <section id="birthday" hidden>
     <span id="cakeIcon"></span>
@@ -187,6 +202,8 @@
   <p id="voteMessage" class="message" role="status"></p>
 </dialog>
 
+<p id="toast" class="off" role="status"></p>
+
 <script src="vendor/peerjs.min.js"></script>
 <script type="module">
 import { $, bunting, cake, el, frame, photos as pictures, readPhoto } from './festa.js';
@@ -217,7 +234,17 @@ function say(id, text, isError = false) {
   $(id).classList.toggle('error', isError);
 }
 const send = (action, body) => guest.send(action, body);
-const command = (action, body) => send(action, body).catch((e) => say('effectMessage', e.message, true));
+const command = (action, body) => send(action, body).catch((e) => toast(e.message));
+
+let toastTimer;
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').classList.remove('off');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.add('off'), 3500);
+}
+let queueOpen = false;
+$('queueMore').addEventListener('click', () => { queueOpen = !queueOpen; render(); });
 
 $('flags').innerHTML = bunting(10);
 $('cakeIcon').innerHTML = cake({ count: 3 });
@@ -244,8 +271,8 @@ function songItem(song) {
 }
 
 function showMore() {
-  $('results').append(...found.slice(shown, shown + 30).map(songItem));
-  shown += 30;
+  $('results').append(...found.slice(shown, shown + 10).map(songItem));
+  shown += 10;
   $('more').hidden = shown >= found.length;
 }
 
@@ -363,8 +390,11 @@ $('addForm').addEventListener('submit', async (event) => {
     store.set('photos', photos);
     $('add').close();
     $('link').value = $('linkTitle').value = '';
+    $('query').value = '';
+    search();
     render();
-    say($('panelLink').hidden ? 'searchMessage' : 'linkMessage', `${song.title} entrou na fila.`);
+    const position = state.queue.findIndex((q) => q.id === song.id) + 1;
+    toast(position ? `Entrou na fila, na posição ${position}.` : 'Entrou na fila. Já é a sua vez!');
   } catch (e) {
     say('addMessage', e.message, true);
   } finally { $('confirm').disabled = false; }
@@ -404,7 +434,8 @@ function renderVote() {
 const sendEffect = async (type, message) => {
   try {
     await send('effect', { type, message, from: store.get('singer', '') });
-    say('effectMessage', 'Foi para a TV.');
+    say('effectMessage', '');
+    toast('Foi para a TV.');
     return true;
   } catch (e) { say('effectMessage', e.message, true); return false; }
 };
@@ -433,8 +464,7 @@ $('mic').addEventListener('click', async () => {
   else {
     try {
       await guest.openMic();
-      say('effectMessage', '');
-    } catch (e) { say('effectMessage', e.message, true); }
+    } catch (e) { toast(e.message); }
   }
   render();
 });
@@ -481,13 +511,26 @@ function render() {
     $('pause').hidden = phase !== 'song';
   }
 
-  $('queue').replaceChildren(...(queue.length ? queue.map((song) => {
-    const remove = el('button', { type: 'button', className: 'quiet', textContent: 'Tirar' });
-    remove.setAttribute('aria-label', `Tirar ${song.title} da fila`);
-    remove.addEventListener('click', () => command('remove', { id: song.id }));
-    return el('li', {}, frame(song.singer, song.photo),
-      el('div', {}, el('b', { textContent: song.singer }), el('small', { textContent: song.title })), remove);
+  // Mostra as 3 primeiras, e as suas músicas sempre. Só quem pediu vê o botão de tirar.
+  const LIMIT = 3;
+  const visible = queue.filter((song, i) => queueOpen || i < LIMIT || mine.has(song.id));
+  $('queue').replaceChildren(...(queue.length ? visible.map((song) => {
+    const own = mine.has(song.id);
+    const name = el('b', { textContent: song.singer });
+    if (own) name.append(el('span', { className: 'yours', textContent: 'você' }));
+    const item = el('li', {}, el('span', { className: 'pos', textContent: queue.indexOf(song) + 1 }), frame(song.singer, song.photo),
+      el('div', {}, name, el('small', { textContent: song.title })));
+    if (own) {
+      const remove = el('button', { type: 'button', className: 'quiet', textContent: 'Tirar' });
+      remove.setAttribute('aria-label', `Tirar ${song.title} da fila`);
+      remove.addEventListener('click', () => command('remove', { id: song.id }));
+      item.append(remove);
+    }
+    return item;
   }) : [el('li', {}, 'Ninguém na fila. A próxima pode ser sua.')]));
+  $('queueMore').hidden = queue.length <= LIMIT;
+  $('queueMore').textContent = queueOpen ? 'Mostrar menos' : `Ver a fila inteira (${queue.length})`;
+  $('queueMore').setAttribute('aria-expanded', String(queueOpen));
 
   $('birthday').hidden = !party.name;
   $('cakeTitle').textContent = `Hora do parabéns de ${party.name}`;

@@ -98,7 +98,7 @@ export function cake({ count = 5, digits = '', base = true } = {}) {
     [...digits].forEach((d, i) => {
       const x = 250 + (i - (digits.length - 1) / 2) * 78;
       candles += `<g class="candle">${flame(x, 50, 1.1)}<path d="M${x} 50v12" stroke="${gothic ? LIGHT : '#070b3f'}" stroke-width="5"/>
-        <text class="age" x="${x}" y="166" text-anchor="middle" font-size="${gothic ? 150 : 132}"
+        <text class="age" x="${x}" y="166" text-anchor="middle" font-size="132"
         fill="${COLORS[i % 3]}" stroke="${gothic ? '#07040b' : '#fff'}" stroke-width="8" paint-order="stroke">${d}</text></g>`;
     });
   } else {
