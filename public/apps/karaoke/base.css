@@ -1,0 +1,66 @@
+@font-face { font-family: Bagel; src: url(fonts/bagel.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: Grenze; src: url(fonts/grenze-gotisch.woff2) format("woff2"); font-weight: 500 800; font-display: block; }
+:root {
+  --blue: #1f2fd0; --deep: #0c1364; --night: #070b3f; --yellow: #ffe14a; --pink: #ff6fae;
+  --mint: #5fe3c0; --red: #ff5145; --white: #fff; --soft: #d3d8ff;
+  --line: #6f7cf0; --rule: #4552e0; --coral: #ff8a7f; --paper: #fff;
+  --display: Bagel, "Arial Black", sans-serif; --text: Figtree, "Segoe UI", sans-serif;
+  --display-weight: 400; --code: var(--display);
+}
+
+/* Tema gótico, ligado pelo tema.js. Os nomes das variáveis continuam os do tema padrão:
+   --yellow é o destaque, --pink e --mint os acentos, --blue o fundo. */
+:root[data-tema="gotico"] {
+  --blue: #1a0f24; --deep: #0e0816; --night: #07040b; --yellow: #f3e5c4; --pink: #ff4f79;
+  --mint: #b48cff; --red: #ff2d3d; --white: #fbf4ff; --soft: #c9b6db;
+  --line: #6b3f86; --rule: #3a2147; --coral: #e0607e; --paper: #f3e5c4;
+  --display: Grenze, "Times New Roman", serif; --display-weight: 700;
+  --code: var(--text); /* as letras góticas confundem na hora de digitar o código */
+}
+:root[data-tema="gotico"] body {
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%, rgb(120 40 90 / .35), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% 110%, rgb(80 40 140 / .3), transparent 70%),
+    var(--blue);
+  background-attachment: fixed;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { font-family: var(--text); color: var(--white); background: var(--blue); }
+h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); line-height: 1.05; text-wrap: balance; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.bunting { display: block; width: 100%; }
+.frame { display: block; aspect-ratio: 1; }
+.frame text, .age { font-family: var(--display); font-weight: var(--display-weight); }
+
+/* Bolo e velas */
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .5s ease-in-out infinite alternate; }
+.candle:nth-child(odd) .flame { animation-duration: .38s; }
+.smoke { opacity: 0; }
+.candle.out .flame { animation: none; opacity: 0; transform: scale(.2); transition: .2s; }
+.candle.out .smoke { animation: smoke 1.4s ease-out; }
+@keyframes flicker { from { transform: scale(1, .94) rotate(-3deg); } to { transform: scale(.94, 1.08) rotate(3deg); } }
+@keyframes smoke { 0% { opacity: .8; transform: none; } 100% { opacity: 0; transform: translateY(-26px); } }
+
+/* Morcegos do tema gótico. Três camadas: o voo atravessa a tela, o corpo sobe e desce, as asas batem. */
+.morcegos { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+body > .morcegos { position: fixed; }
+body > :not(.morcegos, dialog, script), .screen > :not(.morcegos) { position: relative; z-index: 1; }
+.morcego { position: absolute; left: 0; width: var(--w); animation: voo var(--d) linear var(--a) infinite; }
+.morcego.volta { animation-name: volta; }
+.morcego i { display: block; animation: sobe calc(var(--d) / 6) ease-in-out var(--a) infinite alternate; }
+.morcego svg { display: block; width: 100%; overflow: visible; transform-origin: 50% 30%; animation: asa .22s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 2px rgb(243 229 196 / .5)) drop-shadow(0 0 10px rgb(180 140 255 / .55)); }
+.morcego:nth-child(3n) svg { animation-duration: .17s; }
+@keyframes voo { from { transform: translateX(-12vw); } to { transform: translateX(112vw); } }
+@keyframes volta { from { transform: translateX(112vw) scaleX(-1); } to { transform: translateX(-12vw) scaleX(-1); } }
+@keyframes sobe { from { transform: translateY(-3vh) rotate(-6deg); } to { transform: translateY(4vh) rotate(5deg); } }
+@keyframes asa { from { transform: scaleY(1); } to { transform: scaleY(.72) translateY(2px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .morcegos { display: none; }
+}

@@ -5,7 +5,7 @@
   "h1": "Apps",
   "lead": "Ferramentas pequenas que eu fiz pra resolver coisas do dia a dia. Todas são grátis, rodam no navegador e não pedem cadastro.",
   "abrir": "Abrir app",
-  "privacidade": "Nada do que você envia sai do seu aparelho. As imagens são processadas no próprio navegador.",
+  "privacidade": "Nada do que você envia fica guardado em servidor. As imagens são processadas no próprio navegador.",
   "outros": "Outros apps",
   "como": "Como funciona",
   "cta": {
@@ -17,7 +17,8 @@
     "Imagens",
     "Design e dev",
     "Dados",
-    "Produtividade"
+    "Produtividade",
+    "Diversão"
   ],
   "vazio": {
     "contador": "0 apps",

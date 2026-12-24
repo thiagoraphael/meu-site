@@ -1,0 +1,16 @@
+{
+  "ordem": 0,
+  "slug": "karaoke",
+  "nome": "Karaokê em casa",
+  "tipo": "TV + celular",
+  "cor": "roxo",
+  "grupo": "Diversão",
+  "resumo": "A TV vira palco e cada convidado usa o próprio celular para escolher a música, entrar na fila, dar nota e mandar efeitos. Tem até a hora do parabéns.",
+  "ogTitulo": "Karaokê em casa: a TV vira palco e o celular escolhe a música",
+  "tags": [
+    "Karaokê",
+    "Festa",
+    "Aniversário"
+  ],
+  "href": "/apps/karaoke/"
+}

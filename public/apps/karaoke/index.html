@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f2fd0">
+<title>Karaokê em casa: a TV vira palco e o celular escolhe a música</title>
+<meta name="description" content="Karaokê grátis no navegador. Abra na TV, leia o QR code com o celular, monte a fila, vote e mande efeitos. Sem cadastro.">
+<link rel="canonical" href="https://thiagoraphael.com.br/apps/karaoke/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Thiago Raphael">
+<meta property="og:title" content="Karaokê em casa: a TV vira palco e o celular escolhe a música">
+<meta property="og:description" content="Karaokê grátis no navegador. Abra na TV, leia o QR code com o celular, monte a fila, vote e mande efeitos. Sem cadastro.">
+<meta property="og:url" content="https://thiagoraphael.com.br/apps/karaoke/">
+<meta property="og:image" content="https://thiagoraphael.com.br/og/apps/karaoke.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<script src="tema.js"></script>
+<link rel="stylesheet" href="base.css">
+<style>
+  body { line-height: 1.4; max-width: 36rem; margin: 0 auto; padding-bottom: 3rem; }
+  main { padding: 0 1rem; }
+  header { padding-bottom: 1.25rem; }
+  header h1 { font-size: 2.3rem; padding: .25rem 1rem 0; overflow-wrap: anywhere; }
+  header h1 span { color: var(--yellow); }
+  h2 { font-size: 1.5rem; margin: 2.25rem 0 .75rem; }
+  button { min-height: 48px; padding: .6rem 1.1rem; font-weight: 700; border: 0; border-radius: 12px; background: var(--yellow); color: var(--deep); }
+  button.quiet { background: transparent; color: var(--white); box-shadow: inset 0 0 0 2px var(--line); }
+  button:disabled { opacity: .6; }
+  :focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+  input[type=text], input[type=search], input[type=url] {
+    width: 100%; min-height: 52px; padding: .6rem 1rem; border: 0; border-radius: 12px; background: var(--white); color: var(--deep); font-size: 1.05rem;
+  }
+  small { display: block; color: var(--soft); font-size: .875rem; }
+  #enter { padding: 0 1rem; display: grid; gap: 1.5rem; }
+  #enter p { font-size: 1.15rem; }
+  #enter .big { display: block; padding: 1.1rem; border-radius: 14px; background: var(--yellow); color: var(--deep); font: var(--display-weight) 1.35rem var(--display); text-align: center; text-decoration: none; }
+  #enter .site { color: var(--soft); font-size: .9rem; text-underline-offset: 3px; }
+  #enter form { background: var(--deep); border-radius: 18px; padding: 1.1rem; }
+  #code { font: var(--display-weight) 2rem var(--code); text-align: center; letter-spacing: .2em; text-transform: uppercase; margin-top: .5rem; }
+  #connection { margin: 0 1rem 1rem; padding: .8rem 1rem; border-radius: 12px; background: var(--deep); color: var(--yellow); }
+  #turn { background: var(--mint); color: var(--night); border-radius: 14px; padding: .9rem 1rem; font-weight: 800; margin-bottom: 1rem; }
+  a.wide { display: grid; place-items: center; min-height: 48px; border-radius: 12px; box-shadow: inset 0 0 0 2px var(--line); color: var(--white); font-weight: 700; text-decoration: none; }
+  #effects { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+  #effects button { min-height: 64px; padding: .4rem .2rem; font: var(--display-weight) .98rem/1.1 var(--display); color: var(--night); }
+  #effects button:nth-child(4n+1) { background: var(--pink); }
+  #effects button:nth-child(4n+2) { background: var(--yellow); }
+  #effects button:nth-child(4n+3) { background: var(--mint); }
+  #effects button:nth-child(4n) { background: var(--coral); }
+  #noteForm { display: flex; gap: .5rem; margin-top: .75rem; }
+  #mic[aria-pressed=true] { background: var(--mint); }
+  .wide { width: 100%; margin-top: .75rem; }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--deep); border-radius: 14px; padding: 4px; margin-bottom: .75rem; }
+  .tabs button { background: transparent; color: var(--soft); min-height: 44px; }
+  .tabs [aria-selected=true] { background: var(--white); color: var(--deep); }
+  #chips { display: flex; gap: .5rem; overflow-x: auto; margin: .75rem -1rem 0; padding: 3px 1rem; scrollbar-width: none; }
+  #chips button { flex: none; min-height: 40px; padding: .3rem .9rem; border-radius: 20px; background: var(--deep); color: var(--soft); font-weight: 600; }
+  #chips [aria-pressed=true] { background: var(--pink); color: var(--night); }
+  .message { min-height: 1.4em; margin-top: .75rem; color: var(--soft); }
+  .message.error { color: var(--yellow); }
+
+  ul, ol { list-style: none; padding: 0; }
+  li { display: flex; align-items: center; gap: .75rem; padding: .7rem 0; }
+  li + li { border-top: 1px solid var(--rule); }
+  li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  li img { width: 104px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; flex: none; }
+  li .frame { width: 52px; flex: none; }
+  .song { width: 100%; display: flex; align-items: center; gap: .75rem; padding: 0; background: none; color: inherit; text-align: left; font-weight: 600; border-radius: 8px; }
+  .song > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .points { font: var(--display-weight) 1.7rem var(--display); color: var(--yellow); }
+
+  #now { background: var(--deep); border-radius: 18px; padding: 1rem; margin-bottom: 1.25rem; }
+  #now .who { display: flex; gap: .9rem; align-items: center; }
+  #now .frame { width: 76px; flex: none; }
+  #now strong { display: block; font: var(--display-weight) 1.5rem/1.1 var(--display); color: var(--yellow); }
+  .actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; margin-top: .9rem; }
+
+  #birthday { background: var(--pink); color: var(--night); border-radius: 18px; padding: 1.1rem; margin-top: 2rem; display: flex; gap: 1rem; align-items: center; }
+  #birthday svg { width: 92px; flex: none; }
+  #birthday h2 { margin: 0 0 .6rem; }
+  #birthday button { background: var(--night); color: var(--white); }
+
+  dialog { border: 0; padding: 1.5rem 1.25rem 2rem; background: var(--deep); color: var(--white); width: 100%; max-width: 36rem; margin: auto auto 0; border-radius: 24px 24px 0 0; max-height: 94dvh; }
+  dialog::backdrop { background: rgb(7 11 63 / .75); }
+  dialog h2 { margin: 0 0 1rem; font-size: 1.6rem; overflow-wrap: anywhere; }
+  .selfie { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; }
+  .selfie .frame { width: 116px; }
+  .selfie div:last-child { flex: 1; display: grid; gap: .5rem; }
+  .file { position: relative; display: grid; place-items: center; min-height: 48px; border-radius: 12px; font-weight: 700; background: var(--white); color: var(--deep); cursor: pointer; }
+  .file input { position: absolute; opacity: 0; inset: 0; width: 100%; }
+  .file:focus-within { outline: 3px solid var(--mint); outline-offset: 2px; }
+  #voteFace .frame { width: 130px; margin: 0 auto 1rem; }
+  #vote { text-align: center; }
+  #grades { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+  #grades button { font: var(--display-weight) 1.5rem var(--display); min-height: 60px; padding: 0; background: var(--blue); color: var(--white); }
+  #grades [aria-pressed=true] { background: var(--yellow); color: var(--deep); }
+</style>
+</head>
+<body data-morcegos>
+<header><div id="flags"></div><h1 id="title">Karaokê em casa</h1></header>
+<section id="enter" hidden>
+  <p>A TV vira palco. Cada celular escolhe músicas, dá nota e manda efeitos.</p>
+  <a class="big" href="tv/">Abrir na TV ou no notebook</a>
+  <form id="codeForm">
+    <label for="code">Já tem uma festa aberta? Digite o código da TV</label>
+    <input type="text" id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <button class="wide">Entrar na festa</button>
+  </form>
+  <small>Sem cadastro. As selfies passam direto do celular para a TV e não ficam em servidor.</small>
+  <a class="site" href="../">Outros apps grátis de Thiago Raphael</a>
+</section>
+<p id="connection" role="status">Procurando a TV.</p>
+<main id="room" hidden>
+  <p id="turn" hidden></p>
+  <section id="now" hidden>
+    <div class="who"><span id="nowFace"></span><div><small id="nowLabel">Cantando agora</small><strong id="nowSinger"></strong><span id="nowTitle"></span></div></div>
+    <button id="mic" class="wide" type="button" aria-pressed="false" hidden>Ligar meu microfone</button>
+    <div class="actions">
+      <button id="pause" class="quiet" type="button"></button>
+      <button id="skip" class="quiet" type="button">Pular</button>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Como escolher a música">
+    <button role="tab" id="tabSearch" aria-controls="panelSearch" aria-selected="true">Buscar música</button>
+    <button role="tab" id="tabLink" aria-controls="panelLink" aria-selected="false">Colar link</button>
+  </div>
+
+  <section id="panelSearch" role="tabpanel" aria-labelledby="tabSearch">
+    <input type="search" id="query" maxlength="100" placeholder="Música ou artista" aria-label="Música ou artista" autocomplete="off" enterkeyhint="search">
+    <div id="chips" role="group" aria-label="Filtrar por canal"></div>
+    <p id="searchMessage" class="message" role="status"></p>
+    <ul id="results"></ul>
+    <button id="more" class="quiet wide" type="button" hidden>Mostrar mais</button>
+    <a id="everywhere" class="wide" target="_blank" rel="noopener" hidden>Procurar no YouTube e colar o link</a>
+  </section>
+
+  <section id="panelLink" role="tabpanel" aria-labelledby="tabLink" hidden>
+    <form id="linkForm">
+      <input type="text" id="link" maxlength="300" placeholder="youtube.com/watch?v=..." aria-label="Link do vídeo no YouTube" autocomplete="off" inputmode="url">
+      <input type="text" id="linkTitle" class="wide" maxlength="100" placeholder="Nome da música (opcional)" aria-label="Nome da música, opcional" autocomplete="off">
+      <button class="wide">Usar este vídeo</button>
+    </form>
+    <p id="linkMessage" class="message" role="status">No YouTube, toque em Compartilhar e copie o link.</p>
+  </section>
+
+  <h2>Mande para a TV</h2>
+  <div id="effects"></div>
+  <form id="noteForm"><input type="text" id="note" maxlength="60" placeholder="Escreva um recado" aria-label="Recado para a TV" autocomplete="off"><button>Mandar</button></form>
+  <p id="effectMessage" class="message" role="status"></p>
+
+  <h2>Fila</h2>
+  <ol id="queue"></ol>
+
+  <section id="birthday" hidden>
+    <span id="cakeIcon"></span>
+    <div><h2 id="cakeTitle"></h2><button id="cakeButton" type="button"></button></div>
+  </section>
+
+  <section id="rankingBox" hidden><h2>Melhores notas</h2><ol id="ranking"></ol></section>
+</main>
+
+<dialog id="add" aria-labelledby="addTitle">
+  <h2 id="addTitle"></h2>
+  <form id="addForm">
+    <label for="singer">Quem vai cantar</label>
+    <input type="text" id="singer" maxlength="30" autocomplete="off" required>
+    <div class="selfie">
+      <div id="selfieFace"></div>
+      <div>
+        <label class="file"><span id="selfieLabel">Tirar selfie</span><input type="file" id="selfie" accept="image/*" capture="user"></label>
+        <button id="noPhoto" class="quiet" type="button">Ir sem foto</button>
+      </div>
+    </div>
+    <button class="wide" id="confirm">Colocar na fila</button>
+    <button class="quiet wide" type="button" id="cancel">Voltar</button>
+    <p id="addMessage" class="message error" role="alert"></p>
+  </form>
+</dialog>
+
+<dialog id="vote" aria-labelledby="voteTitle">
+  <div id="voteFace"></div>
+  <h2 id="voteTitle"></h2>
+  <div id="grades" role="group" aria-label="Nota de 1 a 10"></div>
+  <p id="voteMessage" class="message" role="status"></p>
+</dialog>
+
+<script src="vendor/peerjs.min.js"></script>
+<script type="module">
+import { $, bunting, cake, el, frame, photos as pictures, readPhoto } from './festa.js';
+import { channels, loadCatalog, searchCatalog, total as catalogSize } from './catalogo.js';
+import { Guest, cleanCode, randomId } from './sala.js';
+
+let state;
+let guest;
+let channel = '';
+let chosen;          // música que está sendo adicionada
+let photo = null;
+let found = [];
+let myTurn = null;
+let shown = 0;
+let voteId = null;
+
+const store = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sem armazenamento */ } },
+};
+const device = store.get('device') || randomId();
+store.set('device', device);
+const mine = new Set(store.get('songs', []));
+const photos = store.get('photos', {});
+
+function say(id, text, isError = false) {
+  $(id).textContent = text;
+  $(id).classList.toggle('error', isError);
+}
+const send = (action, body) => guest.send(action, body);
+const command = (action, body) => send(action, body).catch((e) => say('effectMessage', e.message, true));
+
+$('flags').innerHTML = bunting(10);
+$('cakeIcon').innerHTML = cake({ count: 3 });
+
+// ---------- Abas ----------
+
+function tab(name) {
+  for (const id of ['Search', 'Link']) {
+    $(`tab${id}`).setAttribute('aria-selected', String(id === name));
+    $(`panel${id}`).hidden = id !== name;
+  }
+}
+$('tabSearch').addEventListener('click', () => tab('Search'));
+$('tabLink').addEventListener('click', () => tab('Link'));
+
+// ---------- Busca ----------
+
+function songItem(song) {
+  const button = el('button', { type: 'button', className: 'song' },
+    el('img', { src: `https://i.ytimg.com/vi/${song.videoId}/mqdefault.jpg`, alt: '', loading: 'lazy' }),
+    el('div', {}, song.title, el('small', { textContent: song.channel })));
+  button.addEventListener('click', () => openAdd(song.videoId, song.title));
+  return el('li', {}, button);
+}
+
+function showMore() {
+  $('results').append(...found.slice(shown, shown + 30).map(songItem));
+  shown += 30;
+  $('more').hidden = shown >= found.length;
+}
+
+function search() {
+  const q = $('query').value.trim();
+  $('everywhere').hidden = !q;
+  $('everywhere').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${q} karaokê`)}`;
+  $('results').replaceChildren();
+  $('more').hidden = true;
+  if (!catalogSize()) return;
+  const { total, items } = searchCatalog(q, channel);
+  found = items;
+  shown = 0;
+  showMore();
+  if (!q) say('searchMessage', `Sugestões entre ${total.toLocaleString('pt-BR')} músicas`);
+  else if (!total) say('searchMessage', 'Não está no catálogo. Procure no YouTube e cole o link.');
+  else say('searchMessage', `${total.toLocaleString('pt-BR')} ${total === 1 ? 'música encontrada' : 'músicas encontradas'}`);
+}
+
+let typing;
+$('query').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(search, 150); });
+$('query').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+$('more').addEventListener('click', showMore);
+$('everywhere').addEventListener('click', () => tab('Link'));
+
+function renderChips() {
+  const chip = (label, value) => {
+    const button = el('button', { type: 'button', textContent: label });
+    button.setAttribute('aria-pressed', String(channel === value));
+    button.addEventListener('click', () => { channel = value; renderChips(); search(); });
+    return button;
+  };
+  $('chips').replaceChildren(...(channels.length ? [chip('Todos', ''), ...channels.map((c) => chip(c, c))] : []));
+}
+
+async function startCatalog() {
+  say('searchMessage', 'Carregando as músicas.');
+  try {
+    await loadCatalog();
+    if (!catalogSize()) say('searchMessage', 'O catálogo ainda está vazio. Digite o nome para procurar no YouTube ou use Colar link.');
+  } catch (e) { say('searchMessage', e.message, true); }
+  renderChips();
+  search();
+}
+
+// ---------- Link ----------
+
+$('linkForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  // Celulares às vezes copiam o link junto com outro texto ou sem https.
+  const match = $('link').value.match(/(?:https?:\/\/)?(?:[\w-]+\.)?(?:youtube\.com|youtu\.be)\/\S+/i)?.[0];
+  if (!match) return say('linkMessage', 'Cole um link do YouTube, como youtu.be/...', true);
+  say('linkMessage', '');
+  openAdd(/^https?:/i.test(match) ? match : `https://${match}`, $('linkTitle').value.trim());
+});
+
+// ---------- Entrar na fila ----------
+
+// Selfies de outra festa não existem nesta TV.
+const savedPhoto = () => {
+  const id = photos[$('singer').value.trim()];
+  return pictures.has(id) ? id : null;
+};
+
+function renderSelfie() {
+  $('selfieFace').replaceChildren(frame($('singer').value, photo));
+  $('selfieLabel').textContent = photo ? 'Trocar selfie' : 'Tirar selfie';
+  $('noPhoto').hidden = !photo;
+}
+
+function openAdd(video, title) {
+  chosen = { video, title };
+  $('addTitle').textContent = title || 'Vídeo do link';
+  $('singer').value = store.get('singer', '');
+  photo = savedPhoto();
+  say('addMessage', '', true);
+  renderSelfie();
+  $('add').showModal();
+}
+$('singer').addEventListener('input', () => {
+  // Cada nome guarda a própria selfie, para quem divide o celular.
+  const saved = savedPhoto();
+  if (saved) photo = saved;
+  else if (Object.values(photos).includes(photo)) photo = null;
+  renderSelfie();
+});
+$('noPhoto').addEventListener('click', () => { photo = null; renderSelfie(); });
+$('cancel').addEventListener('click', () => $('add').close());
+$('selfie').addEventListener('change', async ({ target }) => {
+  if (!target.files[0]) return;
+  $('confirm').disabled = true;
+  $('selfieLabel').textContent = 'Enviando';
+  try {
+    const image = await readPhoto(target.files[0]);
+    photo = (await send('photo', { image })).id;
+    pictures.set(photo, image);
+    say('addMessage', '', true);
+  } catch (e) { say('addMessage', e.message, true); }
+  target.value = '';
+  $('confirm').disabled = false;
+  renderSelfie();
+});
+
+$('addForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const singer = $('singer').value.trim();
+  $('confirm').disabled = true;
+  try {
+    const song = await send('add', { singer, photo, ...chosen });
+    mine.add(song.id);
+    store.set('songs', [...mine].slice(-50));
+    store.set('singer', singer);
+    if (photo) photos[singer] = photo;
+    else delete photos[singer];
+    store.set('photos', photos);
+    $('add').close();
+    $('link').value = $('linkTitle').value = '';
+    render();
+    say($('panelLink').hidden ? 'searchMessage' : 'linkMessage', `${song.title} entrou na fila.`);
+  } catch (e) {
+    say('addMessage', e.message, true);
+  } finally { $('confirm').disabled = false; }
+});
+
+// ---------- Votação ----------
+
+for (let value = 1; value <= 10; value += 1) {
+  const button = el('button', { type: 'button', textContent: value });
+  button.setAttribute('aria-pressed', 'false');
+  button.addEventListener('click', async () => {
+    try {
+      await send('vote', { id: voteId, value });
+      for (const b of $('grades').children) b.setAttribute('aria-pressed', String(b === button));
+      say('voteMessage', 'Voto anotado. Dá para mudar até o tempo acabar.');
+    } catch (e) { say('voteMessage', e.message, true); }
+  });
+  $('grades').append(button);
+}
+
+function renderVote() {
+  const { current, phase } = state;
+  const open = phase === 'voting' && !mine.has(current.id);
+  if (open && voteId !== current.id) {
+    voteId = current.id;
+    for (const b of $('grades').children) b.setAttribute('aria-pressed', 'false');
+    $('voteFace').replaceChildren(frame(current.singer, current.photo));
+    $('voteTitle').textContent = `Que nota ${current.singer} merece?`;
+    say('voteMessage', '');
+    $('vote').showModal();
+  }
+  if (!open) $('vote').close();
+}
+
+// ---------- Efeitos ----------
+
+const sendEffect = async (type, message) => {
+  try {
+    await send('effect', { type, message, from: store.get('singer', '') });
+    say('effectMessage', 'Foi para a TV.');
+    return true;
+  } catch (e) { say('effectMessage', e.message, true); return false; }
+};
+for (const [type, label] of Object.entries({
+  confete: 'Confete', coracoes: 'Corações', fogos: 'Fogos', chamas: 'Fogo', luzes: 'Luzes', aplausos: 'Aplausos', buzina: 'Buzina',
+})) {
+  const button = el('button', { type: 'button', textContent: label });
+  button.addEventListener('click', () => sendEffect(type));
+  $('effects').append(button);
+}
+const surprise = el('button', { type: 'button', textContent: 'Surpresa' });
+surprise.addEventListener('click', () => {
+  const options = ['confete', 'coracoes', 'fogos', 'chamas', 'luzes', 'aplausos', 'buzina'];
+  sendEffect(options[Math.floor(Math.random() * options.length)]);
+});
+$('effects').append(surprise);
+$('noteForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (await sendEffect('recado', $('note').value)) $('note').value = '';
+});
+
+// ---------- Vez de cantar ----------
+
+$('mic').addEventListener('click', async () => {
+  if (guest.stream) guest.closeMic();
+  else {
+    try {
+      await guest.openMic();
+      say('effectMessage', '');
+    } catch (e) { say('effectMessage', e.message, true); }
+  }
+  render();
+});
+
+function renderTurn() {
+  const { current, queue, phase, party } = state;
+  const singing = phase === 'song' && mine.has(current?.id);
+  const next = !singing && mine.has(queue[0]?.id);
+  const turn = singing ? `agora-${current.id}` : next ? `proxima-${queue[0].id}` : null;
+  if (turn && turn !== myTurn) navigator.vibrate?.(singing ? [300, 120, 300] : 200);
+  myTurn = turn;
+  $('turn').hidden = !turn;
+  $('turn').textContent = singing ? 'É a sua vez. Vai para o palco!' : 'Você é a próxima pessoa a cantar.';
+
+  const canUseMic = singing && party.mic === 'celular';
+  if (!canUseMic && guest.stream) guest.closeMic();
+  $('mic').hidden = !canUseMic;
+  $('mic').textContent = guest.stream ? 'Desligar microfone' : 'Ligar meu microfone';
+  $('mic').setAttribute('aria-pressed', String(Boolean(guest.stream)));
+}
+
+// ---------- Fila e festa ----------
+
+$('pause').addEventListener('click', () => command('pause', { paused: !state.paused }));
+$('skip').addEventListener('click', () => state.current && command('next', { id: state.current.id }));
+$('cakeButton').addEventListener('click', () => {
+  const next = { lit: 'blown', blown: null }[state.cake];
+  command('cake', { cake: state.cake ? next : 'lit' });
+});
+
+function render() {
+  const { party, current, queue, paused, ranking, phase } = state;
+  $('title').replaceChildren(...(party.name
+    ? ['Festa de ', el('span', { textContent: party.name })]
+    : ['Karaokê ', el('span', { textContent: 'em casa' })]));
+
+  $('now').hidden = !current;
+  if (current) {
+    $('nowLabel').textContent = { song: 'Cantando agora', voting: 'Em votação', result: 'Saiu a nota' }[phase];
+    $('nowFace').replaceChildren(frame(current.singer, current.photo));
+    $('nowSinger').textContent = phase === 'result' ? `${current.singer}: ${state.result.score}` : current.singer;
+    $('nowTitle').textContent = current.title;
+    $('pause').textContent = paused ? 'Continuar' : 'Pausar';
+    $('pause').hidden = phase !== 'song';
+  }
+
+  $('queue').replaceChildren(...(queue.length ? queue.map((song) => {
+    const remove = el('button', { type: 'button', className: 'quiet', textContent: 'Tirar' });
+    remove.setAttribute('aria-label', `Tirar ${song.title} da fila`);
+    remove.addEventListener('click', () => command('remove', { id: song.id }));
+    return el('li', {}, frame(song.singer, song.photo),
+      el('div', {}, el('b', { textContent: song.singer }), el('small', { textContent: song.title })), remove);
+  }) : [el('li', {}, 'Ninguém na fila. A próxima pode ser sua.')]));
+
+  $('birthday').hidden = !party.name;
+  $('cakeTitle').textContent = `Hora do parabéns de ${party.name}`;
+  $('cakeButton').textContent = { lit: 'Apagar as velas', blown: 'Voltar ao karaokê' }[state.cake] || 'Levar o bolo para a TV';
+
+  $('rankingBox').hidden = !ranking.length;
+  $('ranking').replaceChildren(...ranking.slice(0, 10).map((r) => el('li', {}, frame(r.singer, r.photo),
+    el('div', {}, el('b', { textContent: r.singer }), el('small', { textContent: r.title })),
+    el('span', { className: 'points', textContent: r.score }))));
+  renderVote();
+  renderTurn();
+}
+
+// ---------- Entrada ----------
+
+$('codeForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const code = cleanCode($('code').value);
+  if (code.length === 5) location.hash = code;
+});
+addEventListener('hashchange', () => location.reload());
+
+const code = cleanCode(location.hash);
+if (code.length === 5) {
+  guest = new Guest(code, device, {
+    onState(next) {
+      state = next;
+      $('room').hidden = false;
+      render();
+    },
+    onStatus(online, reason) {
+      $('connection').hidden = online;
+      $('connection').textContent = reason;
+      $('enter').hidden = online || Boolean(state);
+    },
+  });
+  startCatalog();
+} else {
+  $('connection').hidden = true;
+  $('enter').hidden = false;
+}
+</script>
+</body>
+</html>

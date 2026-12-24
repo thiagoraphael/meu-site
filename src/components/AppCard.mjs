@@ -1,5 +1,5 @@
 // Card de app (página Apps e "Outros apps"). Arte em SVG chapado na cor do app; o link do título cobre o card.
-// Apps "Extensão" abrem a loja em outra aba.
+// Apps com link externo (extensões) abrem a loja em outra aba.
 import { readFileSync, existsSync } from 'node:fs';
 import { html, raw } from '../lib/html.mjs';
 import { TagList } from './Tag.mjs';
@@ -13,7 +13,7 @@ const thumb = (slug) => {
 
 export function AppCard(a, { n, headingLevel = 2, compact = false } = {}) {
   const h = `h${headingLevel}`;
-  const ext = !a.web;
+  const ext = a.externo;
   return html`<article class="app-card app-card--${a.cor}${compact ? ' app-card--compact' : ''}" data-cat="${a.grupo || ''}">
     <div class="app-card__art">${raw(thumb(a.slug))}</div>
     <div class="app-card__meta label"><span>${n}</span><span class="app-card__type">${a.tipo}</span></div>
