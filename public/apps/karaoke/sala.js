@@ -19,6 +19,24 @@ export const randomId = () =>
 export const cleanCode = (text) => String(text || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
 
 const text = (value, max) => String(value ?? '').trim().slice(0, max);
+// Mesmo nome com ou sem acento e maiúscula conta como a mesma pessoa.
+const personOf = (name) => String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+// Fila justa: cada música recebe a "rodada" do cantor (quantas ele já tem na frente, contando a que está cantando agora)
+// e entra antes da primeira música de uma rodada maior. Quem pede dez seguidas não passa na frente de quem pediu uma.
+export function fairIndex(queue, current, singer) {
+  const rounds = new Map();
+  const roundOf = (name) => {
+    const key = personOf(name);
+    const round = rounds.get(key) ?? (current && personOf(current.singer) === key ? 1 : 0);
+    rounds.set(key, round + 1);
+    return round;
+  };
+  const existing = queue.map((song) => roundOf(song.singer));
+  const mine = roundOf(singer);
+  const at = existing.findIndex((round) => round > mine);
+  return at === -1 ? queue.length : at;
+}
 const oneOf = (value, options) => (options.includes(value) ? value : options[0]);
 
 export function parseVideoId(input) {
@@ -39,7 +57,7 @@ export function parseVideoId(input) {
 }
 
 const emptyState = () => ({
-  party: { name: '', age: '', photo: null, score: 'plateia', mic: 'caixa' },
+  party: { name: '', age: '', photo: null, score: 'sem', mic: 'caixa' },
   current: null, queue: [], paused: false,
   phase: 'song', // song | voting | result
   result: null,
@@ -230,7 +248,7 @@ export class Host {
         name: text(body.name, 24),
         age: text(body.age, 3).replace(/\D/g, ''),
         photo: photos.has(body.photo) ? body.photo : null,
-        score: oneOf(body.score, ['plateia', 'surpresa', 'sem']),
+        score: oneOf(body.score, ['sem', 'plateia', 'surpresa']),
         mic: oneOf(body.mic, ['caixa', 'celular']),
       };
       this.changed();
@@ -254,7 +272,7 @@ export class Host {
       if (state.queue.length >= MAX_QUEUE) throw new Error('A fila está cheia.');
       const photo = photos.has(body.photo) ? body.photo : null;
       const song = { id: randomId(), singer, photo, videoId, title: text(body.title, 150) || 'Música escolhida por link', device };
-      state.queue.push(song);
+      state.queue.splice(fairIndex(state.queue, state.current, singer), 0, song);
       if (photo) state.gallery = [{ singer, photo }, ...state.gallery.filter((g) => g.singer !== singer)].slice(0, 40);
       if (!state.current) this.advance();
       this.changed();
