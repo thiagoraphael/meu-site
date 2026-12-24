@@ -6,13 +6,13 @@
 // Rode depois de mudar títulos de posts/projetos:  cd tools && npm i && npm run og
 import { readFile, readdir, mkdir, writeFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { RotatedRect } from '../src/components/RotatedRect.mjs';
 import { toString } from '../src/lib/html.mjs';
 import { parseFrontMatter, readingMinutes } from '../src/lib/markdown.mjs';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const pub = join(root, 'public');
 const asset = (p) => pathToFileURL(join(pub, p)).href;
 const tokens = await readFile(join(root, 'src/styles/tokens.css'), 'utf8');
@@ -67,7 +67,7 @@ pg.apps = await json('content/paginas/apps.json');
 jobs.push(['og/apps.png', modelo({ kicker: 'APPS', title: 'Ferramentas grátis que rodam no navegador', meta: 'thiagoraphael.com.br/apps', c1: 'lima', c2: 'rosa' })]);
 for (const f of await readdir(join(root, 'content/apps'))) {
   const a = await json(`content/apps/${f}`);
-  if (a.tipo !== 'Web') continue;
+  if (/^https?:/.test(a.href || '')) continue; // extensão: a loja tem a própria imagem
   jobs.push([`og/apps/${a.slug}.png`, modelo({ kicker: `APP · ${a.nome.toUpperCase()}`, title: a.ogTitulo || a.nome, meta: `thiagoraphael.com.br/apps/${a.slug}`, c1: a.cor === 'lima' ? 'rosa' : a.cor, c2: 'lima' })]);
 }
 for (const f of await readdir(join(root, 'content/posts'))) {

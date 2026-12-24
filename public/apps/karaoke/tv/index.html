@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karaokê em casa: TV</title>
+<meta name="description" content="Abra na TV ou no notebook, leia o QR code com o celular e comece a cantar.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<script src="../tema.js"></script>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body { height: 100vh; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  #stage { position: relative; background: var(--night); overflow: hidden; isolation: isolate; }
+  /* Num efeito, o vídeo encolhe e a festa aparece em volta. Nada cobre o player. */
+  #video { position: absolute; inset: 0; z-index: 2; background: #000; transition: inset .5s cubic-bezier(.3, 1.3, .5, 1); }
+  #stage.fx #video { inset: 4% 15% 21%; }
+  #video iframe, #player { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #stage .screen { z-index: 3; }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+  #caption { position: absolute; left: 4%; right: 4%; bottom: 3%; height: 15%; z-index: 5; display: grid; place-content: center; text-align: center; pointer-events: none; }
+  #caption b { font: var(--display-weight) min(7vh, 4.6vw)/1.05 var(--display); color: var(--yellow); overflow-wrap: anywhere; }
+  #caption span { font-size: 2.4vh; font-weight: 700; }
+  #caption { justify-items: center; }
+  #caption > * { background: var(--night); padding: .3vh 2vh; border-radius: 1.4vh; }
+  #caption span:empty { display: none; }
+  #stage.playing #fx { z-index: 1; }
+  .screen { position: absolute; inset: 0; background: var(--blue); }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2vh; padding: 3vh 5vw; }
+  button {
+    border: 0; border-radius: 1.2vh; background: var(--yellow); color: var(--deep);
+    font-weight: 800; font-size: 2.6vh; padding: 1.6vh 3vh;
+  }
+  button.quiet { background: transparent; color: var(--soft); font-weight: 600; font-size: 2vh; padding: 1vh 1.4vh; }
+  :focus-visible { outline: .5vh solid var(--mint); outline-offset: .4vh; }
+
+  /* Espera */
+  #idle { display: grid; grid-template-rows: auto 1fr auto; }
+  #idle .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5vw; padding: 0 5vw; min-height: 0; }
+  #who { display: flex; align-items: center; gap: 3vw; min-width: 0; }
+  #who .art { flex: none; width: min(42vh, 27vw); }
+  #who .art svg { width: 100%; display: block; }
+  #who h1 { font-size: min(13vh, 7.4vw); overflow-wrap: anywhere; }
+  #who h1 span { display: block; color: var(--yellow); }
+  #who p { margin-top: 2vh; font-size: 3vh; color: var(--soft); }
+  .ticket { background: var(--paper); color: var(--deep); border-radius: 2.4vh; padding: 2.4vh; text-align: center; font-size: 2.5vh; font-weight: 700; }
+  .ticket img { display: block; width: 34vh; }
+  .ticket .code { display: block; font: var(--display-weight) 6vh/1.1 var(--code); letter-spacing: .08em; margin-top: 1vh; }
+  .ticket span { display: block; font-weight: 500; font-size: 2.1vh; }
+  #idle .foot { display: flex; align-items: center; gap: 3vw; background: var(--deep); padding: 1.8vh 5vw; min-height: 15vh; }
+  #mural { display: flex; gap: 1.2vw; flex: 1; min-width: 0; overflow: hidden; font-size: 2.4vh; color: var(--soft); align-items: center; }
+  #mural .frame { width: 11vh; flex: none; }
+  #top { list-style: none; padding: 0; font-size: 2.2vh; }
+  #top li { display: flex; gap: 1vw; justify-content: space-between; }
+  #top b { color: var(--yellow); font-variant-numeric: tabular-nums; }
+
+  /* Chamada do cantor */
+  #intro .faces { width: 34vh; }
+  #intro h1 { font-size: min(14vh, 9vw); color: var(--yellow); overflow-wrap: anywhere; }
+  #intro p { font-size: 3.6vh; max-width: 75vw; color: var(--soft); }
+  #countdown svg { height: 17vh; }
+
+  /* Votação e nota */
+  #voting .faces, #result .faces { width: 28vh; }
+  #voting h1 { font-size: min(9vh, 6vw); }
+  #voting p { font-size: 3.4vh; color: var(--soft); }
+  #time { width: 50vw; height: 1.6vh; border-radius: 1vh; background: var(--deep); overflow: hidden; }
+  #time i { display: block; height: 100%; background: var(--mint); transform-origin: 0 50%; }
+  #time.run i { animation: drain 20s linear forwards; }
+  @keyframes drain { to { transform: scaleX(0); } }
+  #score { font: var(--display-weight) 34vh/.9 var(--display); color: var(--yellow); font-variant-numeric: tabular-nums; }
+  #result h2 { font-size: 6vh; }
+  #result p { font-size: 3vh; color: var(--soft); min-height: 1.3em; }
+
+  /* Parabéns */
+  #party { background: var(--night); }
+  #party .big svg { height: 62vh; display: block; }
+  #party h1 { font-size: min(11vh, 8vw); color: var(--yellow); }
+
+  /* Preparação */
+  #setup { display: grid; place-items: center; overflow: auto; padding: 3vh; z-index: 6 !important; }
+  #setup form { width: min(94vw, 100vh); display: grid; gap: 2vh; }
+  #setup h1 { font-size: 7vh; }
+  #setup .row { display: grid; grid-template-columns: 1fr 14vh auto; gap: 1.6vh; align-items: end; }
+  #setup label, legend { font-weight: 700; font-size: 2.1vh; }
+  #setup input[type=text] { width: 100%; display: block; margin-top: .6vh; border: 0; border-radius: 1.2vh; padding: 1.5vh 1.8vh; font-size: 2.6vh; color: var(--deep); }
+  .pick { position: relative; width: 12vh; cursor: pointer; text-align: center; }
+  .pick input, .modes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pick:focus-within, .modes label:focus-within { outline: .5vh solid var(--mint); border-radius: 1.6vh; }
+  fieldset { border: 0; padding: 0; }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vh; margin-top: 1vh; }
+  .modes.two { grid-template-columns: 1fr 1fr; }
+  .modes label { background: var(--deep); border: .4vh solid transparent; border-radius: 1.6vh; padding: 1.8vh; cursor: pointer; }
+  .modes label:has(:checked) { background: var(--yellow); color: var(--deep); }
+  .modes b { display: block; font: var(--display-weight) 2.9vh/1.1 var(--display); margin-bottom: .6vh; }
+  .modes span { font-weight: 500; font-size: 1.9vh; line-height: 1.3; display: block; }
+  #setup .end { display: flex; align-items: center; gap: 2vh; flex-wrap: wrap; }
+  #status { font-size: 2.1vh; color: var(--soft); min-height: 1.4em; }
+
+  /* Rodapé durante a música */
+  #bar { display: flex; align-items: center; gap: 1.6vw; padding: 1.2vh 2vw; background: var(--deep); font-size: 2.4vh; }
+  #bar > img { height: 11vh; border-radius: .8vh; }
+  #bar .frame { height: 10vh; }
+  #next { flex: 1; min-width: 0; }
+  #next div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #next strong { color: var(--yellow); }
+  #bar .code { display: block; font: var(--display-weight) 3.6vh/1 var(--code); color: var(--white); letter-spacing: .06em; }
+  #bar .qr { height: 11vh; }
+  .dim { color: var(--soft); }
+</style>
+</head>
+<body>
+<main id="stage" data-morcegos>
+  <div id="video"><div id="player"></div></div>
+
+  <section id="idle" data-morcegos class="screen" hidden>
+    <div class="flags"></div>
+    <div class="hero">
+      <div id="who">
+        <div class="art" id="art"></div>
+        <div><h1 id="partyTitle"></h1><p>Quem canta a próxima?</p></div>
+      </div>
+      <div class="ticket"><img class="qr" alt="QR code para abrir o karaokê no celular"><b class="code"></b><span class="address"></span></div>
+    </div>
+    <div class="foot">
+      <div id="mural"></div>
+      <ol id="top"></ol>
+      <button class="quiet options" type="button">Opções</button>
+    </div>
+  </section>
+
+  <section id="intro" data-morcegos class="screen center" hidden aria-live="polite">
+    <div class="faces"></div>
+    <h1 id="singer"></h1>
+    <p id="song"></p>
+    <div id="countdown"></div>
+  </section>
+
+  <section id="voting" data-morcegos class="screen center" hidden>
+    <div class="faces"></div>
+    <h1 id="voteTitle"></h1>
+    <p>Dê a nota pelo celular. <span id="voteCount"></span></p>
+    <div id="time"><i></i></div>
+  </section>
+
+  <section id="result" data-morcegos class="screen center" hidden aria-live="polite">
+    <div class="faces"></div>
+    <h2 id="resultSinger"></h2>
+    <div id="score"></div>
+    <p id="verdict"></p>
+  </section>
+
+  <section id="party" data-morcegos class="screen center" hidden>
+    <div class="big" id="bigCake"></div>
+    <h1 id="partyCall"></h1>
+  </section>
+
+  <section id="setup" data-morcegos class="screen">
+    <form id="form">
+      <h1>Prepare a festa</h1>
+      <div class="row">
+        <label>Quem faz aniversário (opcional)
+          <input type="text" id="name" maxlength="24" autocomplete="off"></label>
+        <label>Idade
+          <input type="text" id="age" maxlength="3" inputmode="numeric" autocomplete="off"></label>
+        <label class="pick"><span id="photoPreview"></span>Foto
+          <input type="file" id="photo" accept="image/*"></label>
+      </div>
+      <fieldset>
+        <legend>Nota no fim da música</legend>
+        <div class="modes">
+          <label><input type="radio" name="score" value="plateia" checked><b>Da plateia</b><span>Cada celular dá de 1 a 10. Vale a média.</span></label>
+          <label><input type="radio" name="score" value="surpresa"><b>Surpresa</b><span>Sorteada de 70 a 100, na brincadeira.</span></label>
+          <label><input type="radio" name="score" value="sem"><b>Sem nota</b><span>Acabou uma música, começa a outra.</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Microfone</legend>
+        <div class="modes two">
+          <label><input type="radio" name="mic" value="caixa" checked><b>Na caixa de som</b><span>Sem atraso. O celular só controla.</span></label>
+          <label><input type="radio" name="mic" value="celular"><b>No celular</b><span>A voz sai na TV, com um pequeno atraso.</span></label>
+        </div>
+      </fieldset>
+      <div class="end">
+        <button id="go" disabled>Começar a festa</button>
+        <button id="reset" class="quiet" type="button" hidden>Apagar fila, notas e selfies</button>
+      </div>
+      <p id="status" role="status">Carregando o player do YouTube.</p>
+    </form>
+  </section>
+  <canvas id="fx"></canvas>
+  <div id="caption" hidden><b></b><span></span></div>
+  <audio id="voice" autoplay></audio>
+</main>
+
+<footer id="bar" hidden>
+  <img class="qr" alt="QR code para escolher música">
+  <div id="nextFace"></div>
+  <div id="next"><div id="upcoming"></div><div id="more" class="dim"></div></div>
+  <div class="dim">Código <b class="code"></b></div>
+  <button class="quiet options" type="button">Opções</button>
+</footer>
+
+<script src="../vendor/peerjs.min.js"></script>
+<script src="../vendor/qrcode.js"></script>
+<script type="module">
+import { $, bunting, cake, el, frame, readPhoto } from '../festa.js';
+import { burst, chord, drumroll, wakeAudio } from '../efeitos.js';
+import { Host } from '../sala.js';
+
+const INTRO_MS = 6000;
+let state;
+let player;
+let started = false;
+let setupOpen = true;
+let shownId = null;    // música na tela
+let loadedId = null;   // música no player
+let inIntro = false;
+let lastHold = false;
+let lastPhase = 'song';
+let lastCake = null;
+let introTimers = [];
+let partyPhoto = null;
+let host;
+
+const act = (action, body = {}) => host.act(action, body, 'tv');
+const faces = (id, name, photo) => $(id).querySelector('.faces').replaceChildren(frame(name, photo));
+const onHold = () => state.paused || Boolean(state.cake);
+
+document.querySelector('.flags').innerHTML = bunting();
+
+// ---------- Efeitos ----------
+
+const CAPTIONS = {
+  confete: 'mandou confete', coracoes: 'mandou corações', fogos: 'soltou fogos', chamas: 'botou fogo no palco',
+  luzes: 'acendeu as luzes', aplausos: 'puxou os aplausos', buzina: 'tocou a buzina',
+};
+const effects = [];
+let effectOn = false;
+
+function playEffect() {
+  const effect = effects.shift();
+  effectOn = Boolean(effect);
+  $('stage').classList.toggle('fx', effectOn);
+  $('caption').hidden = !effectOn;
+  if (!effect) return;
+  const { type, message, from } = effect;
+  const who = from || 'Alguém';
+  $('caption').querySelector('b').textContent = type === 'recado' ? message : `${who} ${CAPTIONS[type]}`;
+  $('caption').querySelector('span').textContent = type === 'recado' ? `Recado de ${who}` : '';
+  burst($('fx'), type);
+  setTimeout(playEffect, type === 'recado' ? 7000 : 5200);
+}
+
+function onEffect(effect) {
+  if (!started || setupOpen || state.cake || effects.length >= 8) return;
+  effects.push(effect);
+  if (!effectOn) playEffect();
+}
+
+// ---------- Telas ----------
+
+function show(id) {
+  for (const name of ['idle', 'intro', 'voting', 'result', 'party']) $(name).hidden = name !== id;
+}
+
+function clearIntro() {
+  introTimers.forEach(clearTimeout);
+  introTimers = [];
+  inIntro = false;
+}
+
+function startIntro(song) {
+  clearIntro();
+  inIntro = true;
+  faces('intro', song.singer, song.photo);
+  $('singer').textContent = song.singer;
+  $('song').textContent = song.title;
+  $('countdown').innerHTML = cake({ base: false });
+  $('countdown').querySelectorAll('.candle').forEach((candle, i) => {
+    introTimers.push(setTimeout(() => candle.classList.add('out'), 1000 * (i + 1)));
+  });
+  introTimers.push(setTimeout(() => {
+    inIntro = false;
+    loadedId = song.id;
+    lastHold = onHold();
+    if (lastHold) player.cueVideoById(song.videoId);
+    else player.loadVideoById(song.videoId);
+    render();
+  }, INTRO_MS));
+}
+
+function verdict(score) {
+  if (score >= 90) return 'Pode pedir bis';
+  if (score >= 75) return 'A sala cantou junto';
+  if (score >= 60) return 'Passou com folga';
+  return 'A coragem vale mais que a nota';
+}
+
+function startResult() {
+  const { current, result } = state;
+  faces('result', current.singer, current.photo);
+  $('resultSinger').textContent = current.singer;
+  $('verdict').textContent = '';
+  drumroll(2.4);
+  const begin = performance.now();
+  const id = current.id;
+  (function count(now) {
+    if (state.phase !== 'result' || state.current?.id !== id) return;
+    const t = Math.min(1, Math.max(0, now - begin) / 2400);
+    $('score').textContent = Math.round(result.score * (1 - (1 - t) ** 3));
+    if (t < 1) return requestAnimationFrame(count);
+    const source = result.voters ? `${result.voters} ${result.voters === 1 ? 'voto' : 'votos'}` : 'Nota surpresa';
+    $('verdict').textContent = `${verdict(result.score)}. ${source}.`;
+    chord();
+    if (result.score >= 75) burst($('fx'), 'confete');
+  })(begin);
+}
+
+function renderIdle() {
+  const { party, gallery, ranking } = state;
+  $('partyTitle').replaceChildren(...(party.name
+    ? ['Festa de ', el('span', { textContent: party.name })]
+    : ['Karaokê ', el('span', { textContent: 'em casa' })]));
+  $('art').replaceChildren();
+  if (party.photo) $('art').append(frame(party.name, party.photo));
+  else $('art').innerHTML = cake({ digits: party.age, base: true });
+  $('mural').replaceChildren(...(gallery.length
+    ? gallery.slice(0, 9).map((g) => frame(g.singer, g.photo))
+    : ['As selfies de quem cantar aparecem aqui.']));
+  $('top').replaceChildren(...ranking.slice(0, 3).map((r, i) =>
+    el('li', {}, `${i + 1}. ${r.singer}`, el('b', { textContent: r.score }))));
+}
+
+function renderBar() {
+  const [next] = state.queue;
+  $('nextFace').replaceChildren(...(next ? [frame(next.singer, next.photo)] : []));
+  if (next) $('upcoming').replaceChildren('A seguir: ', el('strong', { textContent: next.singer }), `, ${next.title}`);
+  else $('upcoming').textContent = 'A fila está vazia. Escolha a próxima pelo celular.';
+  $('more').textContent = state.queue.length > 1 ? `Mais ${state.queue.length - 1} na fila` : '';
+}
+
+function renderParty() {
+  const { name, age } = state.party;
+  if (state.cake !== lastCake) {
+    if (lastCake === null || !$('bigCake').firstChild) $('bigCake').innerHTML = cake({ digits: age });
+    $('bigCake').querySelectorAll('.candle').forEach((c) => c.classList.toggle('out', state.cake === 'blown'));
+    if (state.cake === 'blown') {
+      chord();
+      burst($('fx'), 'confete');
+    }
+  }
+  const whose = name ? `, ${name}` : '';
+  $('partyCall').textContent = state.cake === 'blown' ? `Viva${whose}!` : `Parabéns${whose}!`;
+}
+
+function render() {
+  if (!state || !started) return;
+  const { current, phase } = state;
+  $('bar').hidden = !current || setupOpen;
+  renderBar();
+
+  if ((current?.id ?? null) !== shownId) {
+    shownId = current?.id ?? null;
+    loadedId = null;
+    player.stopVideo();
+    clearIntro();
+    if (current && phase === 'song') startIntro(current);
+  } else if (loadedId && phase === 'song' && onHold() !== lastHold) {
+    // Só mexe no player quando a pausa muda, para não repetir um vídeo que acabou.
+    lastHold = onHold();
+    if (lastHold) player.pauseVideo();
+    else player.playVideo();
+  }
+
+  if (phase !== lastPhase) {
+    if (phase === 'voting') {
+      faces('voting', current.singer, current.photo);
+      $('voteTitle').textContent = `Que nota ${current.singer} merece?`;
+      $('time').classList.remove('run');
+      void $('time').offsetWidth;
+      $('time').classList.add('run');
+    }
+    if (phase === 'result') startResult();
+    lastPhase = phase;
+  }
+  $('voteCount').textContent = state.votes ? `${state.votes} ${state.votes === 1 ? 'voto' : 'votos'} até agora.` : '';
+
+  if (state.cake) renderParty();
+  lastCake = state.cake;
+
+  if (state.cake) show('party');
+  else if (!current) { renderIdle(); show('idle'); }
+  else if (phase !== 'song') show(phase);
+  else show(inIntro ? 'intro' : null);
+  $('stage').classList.toggle('playing', Boolean(current) && !state.cake && phase === 'song' && !inIntro);
+}
+
+// ---------- Preparação ----------
+
+function fillSetup() {
+  const { party } = state;
+  $('name').value = party.name;
+  $('age').value = party.age;
+  partyPhoto = party.photo;
+  $('form').elements.score.value = party.score;
+  $('form').elements.mic.value = party.mic;
+  $('reset').hidden = !(state.current || state.queue.length || state.ranking.length || state.gallery.length || party.name);
+  preview();
+}
+const preview = () => $('photoPreview').replaceChildren(frame($('name').value, partyPhoto));
+$('name').addEventListener('input', preview);
+
+$('photo').addEventListener('change', async ({ target }) => {
+  if (!target.files[0]) return;
+  try {
+    partyPhoto = act('photo', { image: await readPhoto(target.files[0]) }).id;
+    preview();
+  } catch (e) { $('status').textContent = e.message; }
+  target.value = '';
+});
+
+$('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  act('party', {
+    name: $('name').value, age: $('age').value, photo: partyPhoto,
+    score: $('form').elements.score.value, mic: $('form').elements.mic.value,
+  });
+  wakeAudio();
+  navigator.wakeLock?.request('screen').catch(() => {});
+  if (!started) document.documentElement.requestFullscreen?.().catch(() => {});
+  started = true;
+  setupOpen = false;
+  $('setup').hidden = true;
+  render();
+});
+
+document.querySelectorAll('.options').forEach((button) => button.addEventListener('click', () => {
+  setupOpen = true;
+  fillSetup();
+  $('go').textContent = 'Salvar e voltar';
+  $('status').textContent = '';
+  $('setup').hidden = false;
+  render();
+}));
+
+// Dois toques para apagar, sem abrir caixa de diálogo do navegador.
+$('reset').addEventListener('click', ({ currentTarget: button }) => {
+  if (!button.armed) {
+    button.armed = true;
+    button.textContent = 'Toque de novo para apagar tudo';
+    setTimeout(() => { button.armed = false; button.textContent = 'Apagar fila, notas e selfies'; }, 4000);
+    return;
+  }
+  act('reset');
+  partyPhoto = null;
+  HTMLFormElement.prototype.reset.call($('form')); // o botão #reset esconde o método
+  preview();
+  button.hidden = true;
+  $('status').textContent = 'Tudo apagado.';
+});
+
+// ---------- YouTube ----------
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    width: '100%',
+    height: '100%',
+    playerVars: { rel: 0, playsinline: 1, origin: location.origin },
+    events: {
+      onReady() {
+        $('status').textContent = '';
+        $('go').disabled = false;
+      },
+      onStateChange({ data }) {
+        // Música escolhida por link sem nome: usa o título do próprio vídeo.
+        if (data === YT.PlayerState.PLAYING && loadedId && state.current?.title === 'Música escolhida por link') {
+          act('title', { id: loadedId, title: player.getVideoData?.().title });
+        }
+        if (data === YT.PlayerState.ENDED && loadedId) act('finish', { id: loadedId });
+      },
+      onError() {
+        if (!loadedId) return;
+        const failed = loadedId;
+        loadedId = null;
+        clearIntro();
+        inIntro = true;
+        $('singer').textContent = 'Esse vídeo não tocou';
+        $('song').textContent = 'Pulando para a próxima música.';
+        $('countdown').replaceChildren();
+        introTimers.push(setTimeout(() => act('next', { id: failed }), 4000));
+        render();
+      },
+    },
+  });
+};
+const api = el('script', { src: 'https://www.youtube.com/iframe_api' });
+api.onerror = () => { $('status').textContent = 'O player do YouTube não carregou. Confira a internet e recarregue a página.'; };
+document.head.append(api);
+
+// ---------- Sala ----------
+
+function drawCode(online) {
+  const url = new URL('../', location.href);
+  const address = `${url.host}${url.pathname}`.replace(/^www\./, '');
+  url.hash = host.code;
+  const qr = qrcode(0, 'M');
+  qr.addData(url.href);
+  qr.make();
+  const src = `data:image/svg+xml,${encodeURIComponent(qr.createSvgTag({ cellSize: 8, margin: 8, scalable: true }).replaceAll('black', getComputedStyle(document.documentElement).getPropertyValue('--deep').trim()))}`;
+  document.querySelectorAll('.qr').forEach((img) => { img.src = src; });
+  document.querySelectorAll('.code').forEach((node) => { node.textContent = online ? host.code : 'Conectando'; });
+  document.querySelectorAll('.address').forEach((node) => { node.textContent = address; });
+}
+
+host = new Host({
+  onState(next) { state = next; render(); },
+  onEffect,
+  onVoice(stream) { $('voice').srcObject = stream; },
+  // O Host chama durante a própria construção, antes de `host` existir.
+  onStatus(online) { queueMicrotask(() => drawCode(online)); },
+});
+state = host.publicState();
+drawCode(false);
+fillSetup();
+</script>
+</body>
+</html>

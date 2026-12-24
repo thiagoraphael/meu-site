@@ -4,3 +4,5 @@ tools/node_modules
 tools/.og-tmp.html
 .vercel
 .DS_Store
+tools/karaoke/.env
+tools/karaoke/catalogo.tmp

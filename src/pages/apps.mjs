@@ -1,7 +1,6 @@
 // Apps: lista das ferramentas (web e extensão) e a página de cada app web em /apps/<slug>/.
 // A interface de cada app vem de src/apps/<slug>/view.mjs; CSS e JS próprios entram só na página dele.
 import { existsSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
 import { html, rich, plain } from '../lib/html.mjs';
 import { Shell, breadcrumb } from '../lib/page.mjs';
 import { Retangulos } from '../components/RotatedRect.mjs';
@@ -67,7 +66,7 @@ ${cta}`;
   for (const a of lista.filter((x) => x.web)) {
     const viewFile = new URL(`../apps/${a.slug}/view.mjs`, import.meta.url);
     if (!existsSync(viewFile)) { ctx.todo(`apps/${a.slug}`, 'Falta src/apps/<slug>/view.mjs (o app não tem página ainda)'); continue; }
-    const view = (await import(pathToFileURL(viewFile.pathname).href)).default;
+    const view = (await import(viewFile.href)).default;
     const i = lista.indexOf(a);
     // Outros apps: primeiro os do mesmo grupo, até 6.
     const outros = lista.filter((x) => x !== a).sort((x, y) => (y.grupo === a.grupo) - (x.grupo === a.grupo) || x.ordem - y.ordem).slice(0, 6);

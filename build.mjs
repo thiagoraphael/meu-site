@@ -5,14 +5,14 @@ import { readFile, readdir, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { toString, plain as plainText } from './src/lib/html.mjs';
 import { parseFrontMatter, markdownToHtml, readingMinutes } from './src/lib/markdown.mjs';
 import { retangulosCss } from './src/components/RotatedRect.mjs';
 import { hasImage } from './src/components/Picture.mjs';
 import { validarPagina } from './src/lib/validar.mjs';
 
-const ROOT = dirname(new URL(import.meta.url).pathname);
+const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'dist');
 const readJson = async (p) => JSON.parse(await readFile(join(ROOT, p), 'utf8'));
 // readdir que devolve [] quando a pasta ainda não existe (cada commit da série builda sozinho).
@@ -44,6 +44,7 @@ for (const f of await list('content/projetos')) {
 projetos.sort((a, b) => a.ordem - b.ordem);
 
 // Apps: "Web" tem página própria em /apps/<slug>/ (src/apps/<slug>/), "Extensão" só aponta pra loja.
+// Com href relativo, o app é estático e independente do layout (ex.: public/apps/karaoke/) e entra no sitemap.
 const apps = [];
 for (const f of await list('content/apps')) {
   if (!f.endsWith('.json')) continue;
@@ -51,6 +52,7 @@ for (const f of await list('content/apps')) {
   a.slug ??= f.replace('.json', '');
   a.web = a.tipo === 'Web';
   a.url = a.web ? `/apps/${a.slug}/` : a.href;
+  a.externo = !a.web && /^https?:/.test(a.href);
   apps.push(a);
 }
 apps.sort((a, b) => a.ordem - b.ordem);
@@ -154,7 +156,8 @@ for (const f of pageFiles) {
 }
 
 // ---------- SEO ----------
-const indexaveis = rotas.filter((r) => !r.noindex && r.path.endsWith('/')).sort((a, b) => a.path.split('/').length - b.path.split('/').length || a.path.localeCompare(b.path));
+const appsEstaticos = apps.filter((a) => !a.web && !a.externo).map((a) => ({ path: a.url }));
+const indexaveis = [...rotas, ...appsEstaticos].filter((r) => !r.noindex && r.path.endsWith('/')).sort((a, b) => a.path.split('/').length - b.path.split('/').length || a.path.localeCompare(b.path));
 const abs = (p) => new URL(p, site.url).href;
 const xml = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Sem data própria, a página leva a data do post mais recente ou a do build.
