@@ -32,7 +32,7 @@ Base funcional, em HTML, CSS e JavaScript puros, sem etapa de build. Publicado e
 | Selfie por cantor, com mural na TV | Pronto |
 | Sem nota (padrão), nota da plateia ou nota surpresa | Pronto |
 | Ranking da festa | Pronto |
-| Aniversário e hora do parabéns | Pronto |
+| Aniversário e hora do parabéns | Pronto, como opção na preparação da TV (`party.birthday`, desligada por padrão). Sem ela, a espera mostra um microfone e a chamada do cantor usa luzes no lugar das velas |
 | Efeitos: confete, corações, fogos, fogo, luzes, aplausos, buzina e recado | Pronto |
 | Microfone do celular com a voz saindo na TV | Pronto, **falta medir o atraso em aparelhos reais** |
 | Aviso de vez, com vibração | Pronto, só com a página aberta |

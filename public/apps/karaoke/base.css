@@ -42,6 +42,8 @@ button { cursor: pointer; }
 .smoke { opacity: 0; }
 .candle.out .flame { animation: none; opacity: 0; transform: scale(.2); transition: .2s; }
 .candle.out .smoke { animation: smoke 1.4s ease-out; }
+.lamp { transition: opacity .25s; }
+.lamp.out { opacity: .15; }
 @keyframes flicker { from { transform: scale(1, .94) rotate(-3deg); } to { transform: scale(.94, 1.08) rotate(3deg); } }
 @keyframes smoke { 0% { opacity: .8; transform: none; } 100% { opacity: 0; transform: translateY(-26px); } }
 
