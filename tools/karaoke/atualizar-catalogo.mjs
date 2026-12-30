@@ -24,6 +24,27 @@ function seconds(iso = '') {
   return d * 86400 + h * 3600 + m * 60 + Number(s);
 }
 
+// Detalhes de até 50 vídeos por chamada; devolve só os que tocam fora do YouTube.
+async function playable(ids) {
+  const out = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const details = await api('videos', { part: 'snippet,status,contentDetails', id: ids.slice(i, i + 50).join(',') });
+    for (const v of details.items) {
+      const ok = v.status.embeddable && v.status.privacyStatus === 'public';
+      if (ok && seconds(v.contentDetails.duration) >= MIN_SECONDS) out.push([v.id, v.snippet.title]);
+      else console.warn(`  ignorado ${v.id}: ${ok ? 'curto demais' : 'não pode tocar fora do YouTube'}`);
+    }
+  }
+  return out;
+}
+
+// Vídeos avulsos (videos.json): links soltos que a galera pediu, num grupo próprio.
+async function fetchExtras() {
+  const ids = JSON.parse(await readFile(new URL('./videos.json', import.meta.url), 'utf8').catch(() => '[]'));
+  if (!ids.length) return null;
+  return { handle: 'avulsas', name: 'Pedidos da galera', songs: await playable(ids) };
+}
+
 async function fetchChannel(handle) {
   const { items } = await api('channels', { part: 'snippet,contentDetails', forHandle: `@${handle}` });
   if (!items?.length) throw new Error('canal não encontrado');
@@ -36,8 +57,8 @@ async function fetchChannel(handle) {
     if (ids.length) {
       const details = await api('videos', { part: 'snippet,status,contentDetails', id: ids.join(',') });
       for (const v of details.items) {
-        const playable = v.status.embeddable && v.status.privacyStatus === 'public';
-        if (playable && seconds(v.contentDetails.duration) >= MIN_SECONDS) songs.push([v.id, v.snippet.title]);
+        const ok = v.status.embeddable && v.status.privacyStatus === 'public';
+        if (ok && seconds(v.contentDetails.duration) >= MIN_SECONDS) songs.push([v.id, v.snippet.title]);
       }
     }
     pageToken = page.nextPageToken || '';
@@ -59,6 +80,17 @@ const channels = (await Promise.all(handles.map(async (handle) => {
     return old.channels.find((c) => c.handle === handle); // mantém a lista anterior
   }
 }))).filter(Boolean);
+try {
+  const extras = await fetchExtras();
+  if (extras) {
+    console.log(`${extras.name}: ${extras.songs.length} músicas`);
+    channels.push(extras);
+  }
+} catch (error) {
+  console.error(`Falhou nos vídeos avulsos: ${error.message}`);
+  const previous = old.channels.find((c) => c.handle === 'avulsas');
+  if (previous) channels.push(previous);
+}
 
 if (failures === handles.length) {
   console.error('Nenhum canal foi baixado. O catálogo não mudou.');

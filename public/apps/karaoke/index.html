@@ -54,7 +54,8 @@
 
   .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--deep); border-radius: 14px; padding: 4px; margin-bottom: .75rem; }
   .tabs button { background: transparent; color: var(--soft); min-height: 44px; }
-  .tabs [aria-selected=true] { background: var(--white); color: var(--deep); }
+  .tabs [aria-selected=true], .tabs [aria-checked=true] { background: var(--white); color: var(--deep); }
+  #add .tabs { margin: .25rem 0 .75rem; }
   #chips { display: flex; gap: .5rem; overflow-x: auto; margin: .75rem -1rem 0; padding: 3px 1rem; scrollbar-width: none; }
   #chips button { flex: none; min-height: 40px; padding: .3rem .9rem; border-radius: 20px; background: var(--deep); color: var(--soft); font-weight: 600; }
   #chips [aria-pressed=true] { background: var(--pink); color: var(--night); }
@@ -67,6 +68,7 @@
   li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   li img { width: 104px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; flex: none; }
   li .frame { width: 52px; flex: none; }
+  li.waiting { opacity: .7; }
   #queue small, #ranking small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
   .yours { display: inline-block; margin-left: .4rem; padding: 0 .45rem; border-radius: 6px; background: var(--mint); color: var(--night); font-size: .75rem; font-weight: 800; vertical-align: 2px; }
   #queueMore { margin-top: .25rem; }
@@ -104,11 +106,17 @@
   .file { position: relative; display: grid; place-items: center; min-height: 48px; border-radius: 12px; font-weight: 700; background: var(--white); color: var(--deep); cursor: pointer; }
   .file input { position: absolute; opacity: 0; inset: 0; width: 100%; }
   .file:focus-within { outline: 3px solid var(--mint); outline-offset: 2px; }
+  .probe { position: fixed; right: 0; bottom: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; z-index: -1; overflow: hidden; }
   .file.alt { background: transparent; color: var(--white); box-shadow: inset 0 0 0 2px var(--line); }
   .hint { color: var(--soft); margin: -.4rem 0 1rem; }
   #profile label[for] { font-weight: 700; }
   #profile input[type=text] { margin-top: .4rem; }
-  #me { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 0; padding: .55rem .75rem; margin-bottom: 1rem;
+  .top { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  #invite { flex: none; padding: .5rem .8rem; }
+  #inviteDialog { text-align: center; }
+  #inviteQr { display: block; width: min(72vw, 300px); margin: 0 auto; border-radius: 16px; background: #fff; }
+  #inviteCode { display: block; font: var(--display-weight) 2.6rem/1.1 var(--code); letter-spacing: .12em; color: var(--yellow); margin: .8rem 0 .4rem; }
+  #me { display: flex; flex: 1; min-width: 0; align-items: center; gap: .75rem; min-height: 0; padding: .55rem .75rem;
     background: var(--deep); color: var(--white); border-radius: 14px; text-align: left; font-weight: 600; }
   #me .frame, .singer .frame { width: 44px; flex: none; }
   #me span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -117,6 +125,11 @@
   .singer div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .singer b { display: block; }
   .singer .quiet { min-height: 40px; padding: .3rem .8rem; }
+  #otherRow label[for] { font-weight: 700; display: block; margin-top: .5rem; }
+  #otherRow input[type=text] { margin-top: .4rem; }
+  .chips { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+  .chips:empty { display: none; }
+  .chips button { flex: none; min-height: 40px; padding: .3rem .9rem; border-radius: 20px; background: var(--blue); color: var(--white); font-weight: 600; }
   .eyebrow { color: var(--soft); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .4rem; }
   #skip.armed { background: var(--pink); color: var(--night); box-shadow: none; }
   #voteFace .frame { width: 130px; margin: 0 auto 1rem; }
@@ -141,7 +154,7 @@
 </section>
 <p id="connection" role="status">Procurando a TV.</p>
 <main id="room" hidden>
-  <button id="me" type="button"></button>
+  <div class="top"><button id="me" type="button"></button><button id="invite" type="button" class="quiet">QR da sala</button></div>
   <p id="turn" hidden></p>
   <section id="now" hidden>
     <div class="who"><span id="nowFace"></span><div><small id="nowLabel">Cantando agora</small><strong id="nowSinger"></strong><span id="nowTitle"></span></div></div>
@@ -217,11 +230,36 @@
 <dialog id="add" aria-labelledby="addTitle">
   <p class="eyebrow">Colocar na fila</p>
   <h2 id="addTitle"></h2>
-  <div class="singer"><span id="addFace"></span><div><small>Quem canta</small><b id="addName"></b></div>
-    <button type="button" class="quiet" id="changeProfile">Trocar</button></div>
+  <div class="tabs" role="radiogroup" aria-label="Quem canta">
+    <button type="button" role="radio" id="forMe" aria-checked="true">Eu</button>
+    <button type="button" role="radio" id="forOther" aria-checked="false">Outra pessoa</button>
+  </div>
+  <div class="singer" id="meRow"><span id="addFace"></span><div><small>Quem canta</small><b id="addName"></b></div>
+    <button type="button" class="quiet" id="changeProfile">Editar</button></div>
+  <div id="otherRow" hidden>
+    <div id="recent" class="chips" role="group" aria-label="Pessoas recentes"></div>
+    <label for="otherName">Nome de quem vai cantar</label>
+    <input type="text" id="otherName" maxlength="30" autocomplete="off">
+    <div class="selfie">
+      <div id="otherFace"></div>
+      <div>
+        <label class="file"><span>Tirar foto</span><input type="file" id="otherCamera" accept="image/*" capture="environment"></label>
+        <label class="file alt"><span>Escolher da galeria</span><input type="file" id="otherGallery" accept="image/*"></label>
+      </div>
+    </div>
+  </div>
   <button class="wide" type="button" id="confirm">Colocar na fila</button>
   <button class="quiet wide" type="button" id="cancel">Voltar</button>
   <p id="addMessage" class="message error" role="alert"></p>
+</dialog>
+
+<dialog id="inviteDialog" aria-labelledby="inviteTitle">
+  <h2 id="inviteTitle">Chame mais gente</h2>
+  <p class="hint">Aponte a câmera de outro celular para o código.</p>
+  <img id="inviteQr" alt="QR code para entrar nesta festa">
+  <b id="inviteCode"></b>
+  <p class="hint" id="inviteAddress"></p>
+  <button class="quiet wide" type="button" id="inviteClose">Fechar</button>
 </dialog>
 
 <dialog id="vote" aria-labelledby="voteTitle">
@@ -238,7 +276,7 @@
 <script type="module">
 import { $, bunting, cake, el, frame, photos as pictures, readPhoto } from './festa.js';
 import { channels, loadCatalog, searchCatalog, total as catalogSize } from './catalogo.js';
-import { Guest, cleanCode, randomId } from './sala.js';
+import { Guest, cleanCode, parseVideoId, randomId } from './sala.js';
 
 let state;
 let guest;
@@ -377,14 +415,108 @@ async function startCatalog() {
 
 // ---------- Link ----------
 
-$('linkForm').addEventListener('submit', (event) => {
+// ---------- Conferir o vídeo antes de entrar na fila ----------
+
+// 1. O oEmbed do YouTube diz se o vídeo existe e se pode tocar fora do YouTube, e devolve o título.
+async function videoInfo(id) {
+  try {
+    const res = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}`,
+      { signal: AbortSignal.timeout(6000) });
+    if (res.status === 401 || res.status === 403) return { error: 'O dono desse vídeo não deixa ele tocar fora do YouTube. Procure outra versão.' };
+    if (!res.ok) return { error: 'Esse vídeo não existe mais ou é privado.' };
+    return { title: (await res.json()).title };
+  } catch {
+    return {}; // sem resposta: segue para o teste no player
+  }
+}
+
+// 2. Teste num player invisível e mudo, que pega restrição de idade e de país, que o oEmbed não mostra.
+let youtubeReady;
+function loadYouTube() {
+  youtubeReady ??= new Promise((resolve, reject) => {
+    window.onYouTubeIframeAPIReady = resolve;
+    const script = el('script', { src: 'https://www.youtube.com/iframe_api' });
+    script.onerror = () => { youtubeReady = null; reject(new Error('sem YouTube')); };
+    document.head.append(script);
+  });
+  return youtubeReady;
+}
+const PLAYER_ERRORS = {
+  2: 'Esse link de vídeo está quebrado.',
+  5: 'Esse vídeo não toca no player do navegador.',
+  100: 'Esse vídeo não existe mais ou é privado.',
+  101: 'Esse vídeo não pode tocar fora do YouTube. Procure outra versão.',
+  150: 'Esse vídeo não pode tocar fora do YouTube (pode ter restrição de idade ou de país). Procure outra versão.',
+};
+async function testPlay(id) {
+  try { await loadYouTube(); } catch { return null; }
+  return new Promise((resolve) => {
+    // O player troca a div interna por um iframe; a externa mantém tudo fora de vista.
+    const slot = el('div');
+    const box = el('div', { className: 'probe' }, slot);
+    document.body.append(box);
+    let player;
+    const finish = (error) => {
+      clearTimeout(timer);
+      try { player?.destroy(); } catch { /* já fechado */ }
+      box.remove();
+      resolve(error);
+    };
+    // Sem resposta em 10 s, deixa entrar: a TV ainda pula o vídeo se ele falhar.
+    const timer = setTimeout(() => finish(null), 10000);
+    player = new YT.Player(slot, {
+      width: 200, height: 200, videoId: id,
+      playerVars: { autoplay: 1, mute: 1, playsinline: 1, controls: 0 },
+      events: {
+        onReady: ({ target }) => { target.mute(); target.playVideo(); },
+        onStateChange: ({ data }) => { if (data === YT.PlayerState.PLAYING) finish(null); },
+        onError: ({ data }) => finish(PLAYER_ERRORS[data] || 'Esse vídeo não tocou. Procure outra versão.'),
+      },
+    });
+  });
+}
+
+$('linkForm').addEventListener('submit', async (event) => {
   event.preventDefault();
   // Celulares às vezes copiam o link junto com outro texto ou sem https.
   const match = $('link').value.match(/(?:https?:\/\/)?(?:[\w-]+\.)?(?:youtube\.com|youtu\.be)\/\S+/i)?.[0];
-  if (!match) return say('linkMessage', 'Cole um link do YouTube, como youtu.be/...', true);
-  say('linkMessage', '');
-  openAdd(/^https?:/i.test(match) ? match : `https://${match}`, $('linkTitle').value.trim());
+  const url = match && (/^https?:/i.test(match) ? match : `https://${match}`);
+  const id = parseVideoId(url);
+  if (!id) return say('linkMessage', 'Cole um link de vídeo do YouTube, como youtu.be/...', true);
+  const button = $('linkForm').querySelector('button');
+  button.disabled = true;
+  say('linkMessage', 'Conferindo se o vídeo toca aqui.');
+  try {
+    const info = await videoInfo(id);
+    const error = info.error || await testPlay(id);
+    if (error) return say('linkMessage', error, true);
+    say('linkMessage', '');
+    openAdd(url, $('linkTitle').value.trim() || info.title || '');
+  } finally { button.disabled = false; }
 });
+
+// ---------- Convidar: QR code da sala ----------
+
+let qrLoaded;
+const loadQr = () => (qrLoaded ??= new Promise((resolve, reject) => {
+  const script = el('script', { src: 'vendor/qrcode.js' });
+  script.onload = resolve;
+  script.onerror = () => { qrLoaded = null; reject(new Error('Não consegui gerar o QR code.')); };
+  document.head.append(script);
+}));
+$('invite').addEventListener('click', async () => {
+  try { await loadQr(); } catch (e) { return toast(e.message); }
+  const url = new URL(location.href);
+  url.hash = code;
+  const qr = qrcode(0, 'M');
+  qr.addData(url.href);
+  qr.make();
+  $('inviteQr').src = `data:image/svg+xml,${encodeURIComponent(qr.createSvgTag({ cellSize: 8, margin: 4, scalable: true }))}`;
+  $('inviteCode').textContent = code;
+  $('inviteAddress').textContent = `ou abra ${url.host.replace(/^www\./, '')}${url.pathname} e digite o código`;
+  $('inviteDialog').showModal();
+});
+$('inviteClose').addEventListener('click', () => $('inviteDialog').close());
 
 // ---------- Perfil ----------
 
@@ -441,10 +573,66 @@ $('profileForm').addEventListener('submit', (event) => {
 
 // ---------- Entrar na fila ----------
 
+// Para outra pessoa: nome e foto opcional. As últimas pessoas ficam salvas para tocar e reaproveitar.
+let forOther = false;
+let otherImage = null;
+const others = store.get('others', []);
+
+function setFor(other) {
+  forOther = other;
+  $('forMe').setAttribute('aria-checked', String(!other));
+  $('forOther').setAttribute('aria-checked', String(other));
+  $('meRow').hidden = other;
+  $('otherRow').hidden = !other;
+  if (other) {
+    renderOther();
+    $('otherName').focus();
+  }
+}
+const renderOther = () => {
+  $('otherFace').replaceChildren(face($('otherName').value || '?', otherImage));
+  $('recent').replaceChildren(...others.map((person) => {
+    const chip = el('button', { type: 'button', textContent: person.name });
+    chip.addEventListener('click', () => { $('otherName').value = person.name; otherImage = person.image; renderOther(); });
+    return chip;
+  }));
+};
+$('forMe').addEventListener('click', () => setFor(false));
+$('forOther').addEventListener('click', () => setFor(true));
+$('otherName').addEventListener('input', () => {
+  // Nome de alguém recente traz a foto dessa pessoa; nome novo começa sem foto.
+  const known = others.find((p) => p.name === $('otherName').value.trim());
+  otherImage = known ? known.image : (others.some((p) => p.image === otherImage) ? null : otherImage);
+  renderOther();
+});
+for (const id of ['otherCamera', 'otherGallery']) {
+  $(id).addEventListener('change', async ({ target }) => {
+    if (!target.files[0]) return;
+    try { otherImage = await readPhoto(target.files[0]); } catch (e) { say('addMessage', e.message, true); }
+    target.value = '';
+    renderOther();
+  });
+}
+function rememberOther(name, image) {
+  const list = [{ name, image }, ...others.filter((p) => p.name !== name)].slice(0, 6);
+  others.splice(0, others.length, ...list);
+  try { localStorage.setItem('others', JSON.stringify(others)); } catch { store.set('others', others.map((p) => ({ name: p.name, image: null }))); }
+}
+async function sendPhoto(image) {
+  if (!image) return null;
+  const { id } = await send('photo', { image });
+  pictures.set(id, image);
+  return id;
+}
+
 function showAdd() {
   $('addTitle').textContent = chosen.title || 'Vídeo do link';
   $('addFace').replaceChildren(face(profile.name, profile.image));
   $('addName').textContent = profile.name;
+  $('forMe').textContent = profile.name ? `Eu, ${profile.name}` : 'Eu';
+  $('otherName').value = '';
+  otherImage = null;
+  setFor(false);
   say('addMessage', '', true);
   $('add').showModal();
   $('confirm').focus();
@@ -457,24 +645,67 @@ function openAdd(video, title) {
 $('changeProfile').addEventListener('click', () => { $('add').close(); openProfile(showAdd); });
 $('cancel').addEventListener('click', () => $('add').close());
 
+// Envia um pedido para a TV. `self` diz se quem canta é o dono do perfil.
+async function addSong({ singer, image, self, video, title }) {
+  let photo = null;
+  // Sem a foto, a música entra mesmo assim.
+  try { photo = self ? await profilePhoto() : await sendPhoto(image); } catch { /* segue sem foto */ }
+  const song = await send('add', { singer, photo, video, title });
+  mine.add(song.id);
+  store.set('songs', [...mine].slice(-50));
+  return song;
+}
+
+// Pedidos feitos sem conexão esperam aqui e vão sozinhos quando a TV voltar.
+const outbox = store.get('outbox', []).filter((item) => item.code === cleanCode(location.hash));
+const saveOutbox = () => {
+  try { localStorage.setItem('outbox', JSON.stringify(outbox)); } catch { store.set('outbox', outbox.map((i) => ({ ...i, image: null }))); }
+};
+let flushing = false;
+async function flushOutbox() {
+  if (flushing) return;
+  flushing = true;
+  while (outbox.length && guest.conn?.open) {
+    const item = outbox[0];
+    try {
+      await addSong(item);
+      toast(`${item.title || 'A música'} entrou na fila.`);
+    } catch (e) {
+      if (e.offline) break; // caiu de novo: tenta na próxima conexão
+      toast(e.message);
+    }
+    outbox.shift();
+    saveOutbox();
+  }
+  flushing = false;
+  if (state) render();
+}
+
 $('confirm').addEventListener('click', async () => {
-  $('confirm').disabled = true;
-  $('confirm').textContent = 'Enviando';
-  try {
-    let photo = null;
-    try { photo = await profilePhoto(); } catch { /* sem a foto, a música entra mesmo assim */ }
-    const song = await send('add', { singer: profile.name, photo, ...chosen });
-    mine.add(song.id);
-    store.set('songs', [...mine].slice(-50));
+  const singer = forOther ? $('otherName').value.trim() : profile.name;
+  if (!singer) return say('addMessage', 'Diga o nome de quem vai cantar.', true);
+  const item = { code, singer, image: forOther ? otherImage : null, self: !forOther, ...chosen };
+  if (forOther) rememberOther(singer, otherImage);
+  const done = () => {
     $('add').close();
     $('link').value = $('linkTitle').value = '';
     $('query').value = '';
     search();
     render();
+  };
+  $('confirm').disabled = true;
+  $('confirm').textContent = 'Enviando';
+  try {
+    const song = await addSong(item);
+    done();
     const position = state.queue.findIndex((q) => q.id === song.id) + 1;
     toast(position ? `Entrou na fila, na posição ${position}.` : 'Entrou na fila. Já é a sua vez!');
   } catch (e) {
-    say('addMessage', e.message, true);
+    if (!e.offline) return say('addMessage', e.message, true);
+    outbox.push(item);
+    saveOutbox();
+    done();
+    toast('Sem conexão com a TV agora. A música entra na fila assim que a conexão voltar.');
   } finally {
     $('confirm').disabled = false;
     $('confirm').textContent = 'Colocar na fila';
@@ -559,9 +790,13 @@ function renderTurn() {
   if (turn && turn !== myTurn) navigator.vibrate?.(singing ? [300, 120, 300] : 200);
   myTurn = turn;
   $('turn').hidden = !turn;
-  $('turn').textContent = singing ? 'É a sua vez. Vai para o palco!' : 'Você é a próxima pessoa a cantar.';
+  // Música colocada para outra pessoa: o aviso fala dela, e o microfone fica com quem canta.
+  const who = singing ? current.singer : queue[0]?.singer;
+  const self = who === profile.name;
+  if (singing) $('turn').textContent = self ? 'É a sua vez. Vai para o palco!' : `É a vez de ${who}, que você colocou na fila.`;
+  else $('turn').textContent = self ? 'Você é a próxima pessoa a cantar.' : `${who} canta a próxima. Avise!`;
 
-  const canUseMic = singing && party.mic === 'celular';
+  const canUseMic = singing && self && party.mic === 'celular';
   if (!canUseMic && guest.stream) guest.closeMic();
   $('mic').hidden = !canUseMic;
   $('mic').textContent = guest.stream ? 'Desligar microfone' : 'Ligar meu microfone';
@@ -615,7 +850,7 @@ function render() {
   $('queue').replaceChildren(...(queue.length ? visible.map((song) => {
     const own = mine.has(song.id);
     const name = el('b', { textContent: song.singer });
-    if (own) name.append(el('span', { className: 'yours', textContent: 'você' }));
+    if (own) name.append(el('span', { className: 'yours', textContent: song.singer === profile.name ? 'você' : 'você pediu' }));
     const item = el('li', {}, el('span', { className: 'pos', textContent: queue.indexOf(song) + 1 }), frame(song.singer, song.photo),
       el('div', {}, name, el('small', { textContent: song.title })));
     if (own) {
@@ -626,6 +861,11 @@ function render() {
     }
     return item;
   }) : [el('li', {}, 'Ninguém na fila. A próxima pode ser sua.')]));
+  for (const item of outbox) {
+    $('queue').append(el('li', { className: 'waiting' }, el('span', { className: 'pos', textContent: '…' }),
+      el('div', {}, el('b', { textContent: item.singer }), el('small', { textContent: `${item.title || 'Música por link'} · esperando conexão` }))));
+  }
+  if (outbox.length && !queue.length) $('queue').firstChild.remove(); // tira o "Ninguém na fila"
   $('queueMore').hidden = queue.length <= LIMIT;
   $('queueMore').textContent = queueOpen ? 'Mostrar menos' : `Ver a fila inteira (${queue.length})`;
   $('queueMore').setAttribute('aria-expanded', String(queueOpen));
@@ -664,6 +904,7 @@ if (code.length === 5) {
       if (first && !profile.name && !document.querySelector('dialog[open]')) openProfile();
     },
     onStatus(online, reason) {
+      if (online) setTimeout(flushOutbox, 500);
       $('connection').hidden = online;
       $('connection').textContent = reason;
       $('enter').hidden = online || Boolean(state);
