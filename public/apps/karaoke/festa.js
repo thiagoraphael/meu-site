@@ -134,6 +134,31 @@ export function cake({ count = 5, digits = '', base = true } = {}) {
   return `<svg viewBox="0 0 500 ${base ? 455 : 190}" aria-hidden="true">${body}<g>${candles}</g></svg>`;
 }
 
+// Microfone de karaokê, para a tela de espera quando a festa não é de aniversário.
+export function mic() {
+  const [head, body, wave] = [COLORS[1], COLORS[0], COLORS[2]];
+  return `<svg viewBox="0 0 500 455" aria-hidden="true">
+    <path d="M118 150a150 150 0 0 0 0 150M78 112a205 205 0 0 0 0 226" fill="none" stroke="${wave}" stroke-width="18" stroke-linecap="round"/>
+    <path d="M382 150a150 150 0 0 1 0 150M422 112a205 205 0 0 1 0 226" fill="none" stroke="${wave}" stroke-width="18" stroke-linecap="round"/>
+    <g transform="rotate(-18 250 230)">
+      <rect x="222" y="226" width="56" height="196" rx="24" fill="${body}"/>
+      <rect x="208" y="212" width="84" height="34" rx="10" fill="${INK}"/>
+      <circle cx="250" cy="138" r="92" fill="${head}"/>
+      <path d="M172 104h156M160 138h180M172 172h156M216 52v172M250 46v184M284 52v172" stroke="${INK}" stroke-width="7" opacity=".35"/>
+      <circle cx="250" cy="138" r="92" fill="none" stroke="${INK}" stroke-width="10"/>
+    </g></svg>`;
+}
+
+// Contagem da chamada do cantor sem aniversário: luzes que se apagam uma por segundo.
+export function lights(count = 5) {
+  let out = '';
+  for (let i = 0; i < count; i += 1) {
+    const x = 250 + (i - (count - 1) / 2) * 70;
+    out += `<g class="candle lamp"><circle cx="${x}" cy="95" r="26" fill="${COLORS[i % 4]}"/></g>`;
+  }
+  return `<svg viewBox="0 0 500 190" aria-hidden="true">${out}</svg>`;
+}
+
 // Corta no centro e reduz.
 export async function readPhoto(file) {
   let source;

@@ -76,7 +76,8 @@ export function parseVideoId(input) {
 }
 
 const emptyState = () => ({
-  party: { name: '', age: '', photo: null, score: 'sem', mic: 'caixa' },
+  // birthday liga bolo, nome, idade e a hora do parabéns. Desligado, é um karaokê comum.
+  party: { birthday: false, name: '', age: '', photo: null, score: 'sem', mic: 'caixa' },
   current: null, queue: [], paused: false,
   phase: 'song', // song | voting | result
   result: null,
@@ -295,12 +296,14 @@ export class Host {
 
     party(body) {
       this.state.party = {
+        birthday: body.birthday === true,
         name: text(body.name, 24),
         age: text(body.age, 3).replace(/\D/g, ''),
         photo: photos.has(body.photo) ? body.photo : null,
         score: oneOf(body.score, ['sem', 'plateia', 'surpresa']),
         mic: oneOf(body.mic, ['caixa', 'celular']),
       };
+      if (!this.state.party.birthday) this.state.cake = null; // desligou o aniversário com o bolo na tela
       this.changed();
     },
 
@@ -377,6 +380,7 @@ export class Host {
     },
 
     cake({ cake }) {
+      if (!this.state.party.birthday) throw new Error('A festa não está como aniversário.');
       this.state.cake = oneOf(cake, [null, 'lit', 'blown']);
       this.changed();
     },

@@ -830,7 +830,7 @@ $('cakeButton').addEventListener('click', () => {
 
 function render() {
   const { party, current, queue, paused, ranking, phase } = state;
-  $('title').replaceChildren(...(party.name
+  $('title').replaceChildren(...(party.birthday && party.name
     ? ['Festa de ', el('span', { textContent: party.name })]
     : ['Karaokê ', el('span', { textContent: 'em casa' })]));
 
@@ -870,8 +870,8 @@ function render() {
   $('queueMore').textContent = queueOpen ? 'Mostrar menos' : `Ver a fila inteira (${queue.length})`;
   $('queueMore').setAttribute('aria-expanded', String(queueOpen));
 
-  $('birthday').hidden = !party.name;
-  $('cakeTitle').textContent = `Hora do parabéns de ${party.name}`;
+  $('birthday').hidden = !party.birthday;
+  $('cakeTitle').textContent = party.name ? `Hora do parabéns de ${party.name}` : 'Hora do parabéns';
   $('cakeButton').textContent = { lit: 'Apagar as velas', blown: 'Voltar ao karaokê' }[state.cake] || 'Levar o bolo para a TV';
 
   $('rankingBox').hidden = !ranking.length;

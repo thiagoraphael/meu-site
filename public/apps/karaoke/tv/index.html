@@ -165,8 +165,9 @@
   <section id="setup" data-morcegos class="screen">
     <form id="form">
       <h1>Prepare a festa</h1>
-      <div class="row">
-        <label>Quem faz aniversário (opcional)
+      <label class="check"><input type="checkbox" id="birthday"><div><b>Festa de aniversário</b><span>Mostra o nome, a idade e a foto de quem faz aniversário, o bolo e a hora do parabéns.</span></div></label>
+      <div class="row" id="birthdayFields" hidden>
+        <label>Quem faz aniversário
           <input type="text" id="name" maxlength="24" autocomplete="off"></label>
         <label>Idade
           <input type="text" id="age" maxlength="3" inputmode="numeric" autocomplete="off"></label>
@@ -212,7 +213,7 @@
 <script src="../vendor/peerjs.min.js"></script>
 <script src="../vendor/qrcode.js"></script>
 <script type="module">
-import { $, bunting, cake, el, frame, readPhoto } from '../festa.js';
+import { $, bunting, cake, el, frame, lights, mic, readPhoto } from '../festa.js';
 import { burst, chord, drumroll, setLite, wakeAudio } from '../efeitos.js';
 import { Host } from '../sala.js';
 
@@ -284,7 +285,7 @@ function startIntro(song) {
   faces('intro', song.singer, song.photo);
   $('singer').textContent = song.singer;
   $('song').textContent = song.title;
-  $('countdown').innerHTML = cake({ base: false });
+  $('countdown').innerHTML = state.party.birthday ? cake({ base: false }) : lights();
   $('countdown').querySelectorAll('.candle').forEach((candle, i) => {
     introTimers.push(setTimeout(() => candle.classList.add('out'), 1000 * (i + 1)));
   });
@@ -337,11 +338,12 @@ const changedPart = (part, value) => {
 function renderIdle() {
   const { party, gallery, ranking } = state;
   if (!changedPart('idle', [party, gallery.slice(0, lite ? 5 : 9), ranking.slice(0, 3)])) return;
-  $('partyTitle').replaceChildren(...(party.name
+  $('partyTitle').replaceChildren(...(party.birthday && party.name
     ? ['Festa de ', el('span', { textContent: party.name })]
     : ['Karaokê ', el('span', { textContent: 'em casa' })]));
   $('art').replaceChildren();
-  if (party.photo) $('art').append(frame(party.name, party.photo));
+  if (!party.birthday) $('art').innerHTML = mic();
+  else if (party.photo) $('art').append(frame(party.name, party.photo));
   else $('art').innerHTML = cake({ digits: party.age, base: true });
   $('mural').replaceChildren(...(gallery.length
     ? gallery.slice(0, lite ? 5 : 9).map((g) => frame(g.singer, g.photo))
@@ -439,6 +441,8 @@ function fillSetup() {
   $('lite').checked = lite;
   // Depois de recarregar no meio da festa, o botão retoma em vez de começar de novo.
   if (!started) $('go').textContent = state.current || state.queue.length ? 'Continuar a festa' : 'Começar a festa';
+  $('birthday').checked = party.birthday;
+  $('birthdayFields').hidden = !party.birthday;
   $('name').value = party.name;
   $('age').value = party.age;
   partyPhoto = party.photo;
@@ -449,6 +453,7 @@ function fillSetup() {
 }
 const preview = () => $('photoPreview').replaceChildren(frame($('name').value, partyPhoto));
 $('name').addEventListener('input', preview);
+$('birthday').addEventListener('change', () => { $('birthdayFields').hidden = !$('birthday').checked; });
 
 $('photo').addEventListener('change', async ({ target }) => {
   if (!target.files[0]) return;
@@ -462,6 +467,7 @@ $('photo').addEventListener('change', async ({ target }) => {
 $('form').addEventListener('submit', (event) => {
   event.preventDefault();
   act('party', {
+    birthday: $('birthday').checked,
     name: $('name').value, age: $('age').value, photo: partyPhoto,
     score: $('form').elements.score.value, mic: $('form').elements.mic.value,
   });
