@@ -22,7 +22,7 @@ const DEFAULT_ICE = [
   { urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] },
   { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
 ];
-const iceServers = fetch(new URL('../../api/turn', import.meta.url), { signal: AbortSignal.timeout(5000) })
+const iceServers = fetch(new URL('../../api/turn/', import.meta.url), { signal: AbortSignal.timeout(5000) })
   .then((res) => (res.status === 200 ? res.json() : null))
   .then((data) => [...DEFAULT_ICE, ...(data?.iceServers || [])])
   .catch(() => DEFAULT_ICE);
