@@ -108,7 +108,7 @@ A versão anterior, fora do site, fica em `Documents/karaoke/` (inclusive a prim
 
 ## Rede e aparelhos fracos
 
-- **Conexão em dados móveis, VPN e redes diferentes.** A conexão direta (WebRTC) não passa em várias dessas redes, e o TURN padrão do PeerJS usa a porta 3478, que elas costumam bloquear. `api/turn.js` (função da Vercel, na raiz do site) gera credenciais temporárias do TURN da Cloudflare, que funciona também pela porta 443. O `sala.js` busca essas credenciais em `/api/turn` antes de abrir a conexão. Sem as variáveis `CLOUDFLARE_TURN_KEY_ID` e `CLOUDFLARE_TURN_API_TOKEN` na Vercel, a função responde 204 e o app segue só com os servidores padrão.
+- **Conexão em dados móveis, VPN e redes diferentes.** A conexão direta (WebRTC) não passa em várias dessas redes, e o TURN padrão do PeerJS usa a porta 3478, que elas costumam bloquear. `api/turn.js` (função da Vercel, na raiz do site) entrega credenciais de TURN que funcionam também pela porta 443. Provedor recomendado: Open Relay da Metered (conta grátis, sem cartão; se passar do limite mensal, a retransmissão para, sem cobrança), com as variáveis `METERED_APP` e `METERED_API_KEY` na Vercel. A Cloudflare (`CLOUDFLARE_TURN_KEY_ID` e `CLOUDFLARE_TURN_API_TOKEN`) fica como alternativa: 1.000 GB grátis por mês, mas cobra por GB acima disso e pede cartão. O `sala.js` busca as credenciais em `/api/turn/` antes de abrir a conexão. Sem variáveis, a função responde 204 e o app segue só com os servidores padrão.
 - **Rede instável.** Sinal de vida a cada 5 s, reconexão automática e pedidos de música guardados no celular (`localStorage.outbox`) quando a TV não responde. O vídeo em si não pode ser guardado: as regras do player do YouTube não deixam baixar, e um segundo player pré-carregando a próxima música pesaria demais num projetor.
 - **Projetor com 1 GB.** O modo leve põe o player em 854 × 480 e amplia na tela, então o YouTube manda 480p. Também desliga as partículas dos efeitos (ficam som e legenda) e mostra menos fotos no mural. A TV grava as fotos separadas do estado, no máximo uma vez por segundo, e só redesenha o mural e o rodapé quando eles mudam. Limite de 50 fotos na memória.
 - **Link que não toca.** Antes da confirmação, o celular consulta o oEmbed do YouTube (vídeo existe? pode tocar fora do YouTube? título) e testa o vídeo num player invisível e mudo, que pega restrição de idade e de país. Sem resposta em 10 s, deixa entrar; a TV ainda pula vídeos que falharem.
@@ -156,7 +156,7 @@ Para repetir: suba o pacote `peer` localmente, defina `window.KARAOKE_PEER = { h
 
 ## Próximos passos
 
-1. Criar a chave TURN na Cloudflare e as duas variáveis na Vercel (ver "Rede e aparelhos fracos"), e testar com um celular no 4G.
+1. Criar a conta na Metered (Open Relay) e as variáveis `METERED_APP` e `METERED_API_KEY` na Vercel (ver "Rede e aparelhos fracos"), e testar com um celular no 4G.
 2. Testar o modo leve no projetor de 1 GB.
 4. Se um dia o site ganhar Content-Security-Policy, liberar `www.youtube.com`, `i.ytimg.com`, `0.peerjs.com` (HTTPS e WSS), imagens `data:` e `blob:`. Com Permissions-Policy, liberar `microphone` e `screen-wake-lock`. Hoje o site não tem nenhuma das duas.
 5. Avaliar um servidor PeerJS próprio se o público instável incomodar.
