@@ -15,7 +15,7 @@ Tem um especial de aniversário: nome, idade e foto de quem comemora, bolo com v
 
 ## Estado atual
 
-Base funcional, em HTML, CSS e JavaScript puros, sem etapa de build. Já está dentro do site, em `public/apps/karaoke/`, com card na página Apps. **Ainda não foi testada com YouTube, PeerJS Cloud e celulares reais.**
+Base funcional, em HTML, CSS e JavaScript puros, sem etapa de build. Publicado em produção, em `public/apps/karaoke/`, com card na página Apps. Foi usado numa festa de verdade em dezembro de 2026. As melhorias da seção "Rede e aparelhos fracos" vieram do que deu errado nessa festa.
 
 | Função | Situação |
 |---|---|
@@ -23,8 +23,12 @@ Base funcional, em HTML, CSS e JavaScript puros, sem etapa de build. Já está d
 | Fila, pausar, pular e tirar música | Pronto. Pular pede dois toques. Só quem pediu vê o botão de tirar |
 | Fila justa: alterna os cantores pelo nome | Pronto (`fairIndex` em `sala.js`) |
 | Perfil salvo no celular: nome e foto, da câmera ou da galeria | Pronto |
-| Busca no catálogo, com filtro por canal | Pronto, 5.529 músicas geradas em 24/12/2026. Yellow Voice (100) e Sing King (103) vieram pequenos: conferir |
-| Colar link do YouTube | Pronto |
+| Busca no catálogo, com filtro por canal | Pronto, 16.534 músicas de 11 canais em 30/12/2026 (Zoom Karaoke sozinho tem 10.638). Yellow Voice (100), Sing King (103), Karaoke Rock (2) e GNS (30) vieram pequenos porque a maioria dos vídeos não pode tocar fora do YouTube |
+| Colar link do YouTube, com verificação antes de entrar na fila | Pronto |
+| Colocar música para outra pessoa | Pronto, com as últimas 6 pessoas salvas |
+| QR code da sala no celular, para convidar mais gente | Pronto |
+| Pedido feito sem conexão espera e vai sozinho quando volta | Pronto |
+| Modo leve para TV com pouca memória | Pronto, liga sozinho com até 2 GB |
 | Selfie por cantor, com mural na TV | Pronto |
 | Sem nota (padrão), nota da plateia ou nota surpresa | Pronto |
 | Ranking da festa | Pronto |
@@ -84,6 +88,8 @@ A versão anterior, fora do site, fica em `Documents/karaoke/` (inclusive a prim
 - Ações: `photo`, `add`, `remove`, `next`, `pause`, `vote`, `cake`, `effect`. Só na TV: `party`, `reset`, `finish`, `title`.
 - Fases do estado: `song`, `voting` (20 s), `result` (11 s) e depois a próxima música.
 - `device` identifica o aparelho e nunca é enviado aos outros celulares. Ele impede que o cantor vote em si mesmo e libera o microfone só para quem está no palco.
+- Ao abrir a conexão, o celular manda `{ hello: [ids das fotos que já tem] }`. A TV responde só com as fotos que faltam e depois o estado.
+- Sinal de vida: o celular manda `{ ping }` a cada 5 s e a TV responde `{ pong }`. Sem notícia por 16 s, o celular reconecta; a TV tira da lista quem ficou 32 s calado.
 - `device` vazio ou `'tv'` é recusado na conexão: `'tv'` é reservado à própria TV e liberaria `reset` e os outros comandos exclusivos.
 
 ## Decisões que devem ser mantidas
@@ -100,9 +106,16 @@ A versão anterior, fora do site, fica em `Documents/karaoke/` (inclusive a prim
 7. **Caminhos relativos**, para funcionar em qualquer subpasta.
 8. **Não incluir letras de música.** A letra vem no próprio vídeo.
 
+## Rede e aparelhos fracos
+
+- **Conexão em dados móveis, VPN e redes diferentes.** A conexão direta (WebRTC) não passa em várias dessas redes, e o TURN padrão do PeerJS usa a porta 3478, que elas costumam bloquear. `api/turn.js` (função da Vercel, na raiz do site) gera credenciais temporárias do TURN da Cloudflare, que funciona também pela porta 443. O `sala.js` busca essas credenciais em `/api/turn` antes de abrir a conexão. Sem as variáveis `CLOUDFLARE_TURN_KEY_ID` e `CLOUDFLARE_TURN_API_TOKEN` na Vercel, a função responde 204 e o app segue só com os servidores padrão.
+- **Rede instável.** Sinal de vida a cada 5 s, reconexão automática e pedidos de música guardados no celular (`localStorage.outbox`) quando a TV não responde. O vídeo em si não pode ser guardado: as regras do player do YouTube não deixam baixar, e um segundo player pré-carregando a próxima música pesaria demais num projetor.
+- **Projetor com 1 GB.** O modo leve põe o player em 854 × 480 e amplia na tela, então o YouTube manda 480p. Também desliga as partículas dos efeitos (ficam som e legenda) e mostra menos fotos no mural. A TV grava as fotos separadas do estado, no máximo uma vez por segundo, e só redesenha o mural e o rodapé quando eles mudam. Limite de 50 fotos na memória.
+- **Link que não toca.** Antes da confirmação, o celular consulta o oEmbed do YouTube (vídeo existe? pode tocar fora do YouTube? título) e testa o vídeo num player invisível e mudo, que pega restrição de idade e de país. Sem resposta em 10 s, deixa entrar; a TV ainda pula vídeos que falharem.
+
 ## Visual
 
-**Tema ativo: gótico**, feito para o aniversário da Bárbara. Para voltar ao padrão, troque `'gotico'` por `'padrao'` na primeira linha de `tema.js`. Não precisa apagar mais nada: todo o resto do tema gótico só vale com `<html data-tema="gotico">`.
+**Tema ativo: padrão.** O tema gótico continua disponível: troque `'padrao'` por `'gotico'` na primeira linha de `tema.js`. Todo o resto do tema gótico só vale com `<html data-tema="gotico">`.
 
 O tema gótico troca as variáveis de cor em `base.css` (ameixa, vinho, marfim, violeta), usa Grenze Gotisch nos títulos (o código da sala continua em Figtree, para não confundir na hora de digitar), solta morcegos voando nas telas (nunca por cima do vídeo), pendura morcegos nas bandeirinhas, faz o bolo preto e vinho com calda vermelha, mistura morcegos ao confete e toca o acorde final em menor, com timbre de órgão.
 
@@ -129,6 +142,8 @@ Abra `/tv/` numa janela e a raiz com `#CODIGO` em outra. Para testar com um celu
 4. Rode `atualizar-catalogo.bat` e cole a chave, ou crie o `.env` com `YOUTUBE_API_KEY=...` e rode `node --env-file=.env atualizar-catalogo.mjs`.
 5. Confira se nenhum canal falhou e publique o novo `public/apps/karaoke/catalogo.json`.
 
+Os canais ficam em `canais.json`, pelo @ do canal. Para incluir vídeos soltos, crie `videos.json` com uma lista de ids; eles entram no grupo "Pedidos da galera". Prefira o canal inteiro quando o vídeo vier de um canal de karaokê.
+
 Atualize pelo menos a cada 30 dias, porque os termos da API limitam por quanto tempo os dados podem ficar guardados.
 
 ## O que foi testado
@@ -141,9 +156,8 @@ Para repetir: suba o pacote `peer` localmente, defina `window.KARAOKE_PEER = { h
 
 ## Próximos passos
 
-1. Testar numa TV real com iPhone e Android, na mesma rede e com um celular no 4G, num deploy de prévia da Vercel.
-2. Conferir por que Yellow Voice e Sing King trouxeram tão poucas músicas.
-3. Depois do aniversário, voltar o tema para `'padrao'`.
+1. Criar a chave TURN na Cloudflare e as duas variáveis na Vercel (ver "Rede e aparelhos fracos"), e testar com um celular no 4G.
+2. Testar o modo leve no projetor de 1 GB.
 4. Se um dia o site ganhar Content-Security-Policy, liberar `www.youtube.com`, `i.ytimg.com`, `0.peerjs.com` (HTTPS e WSS), imagens `data:` e `blob:`. Com Permissions-Policy, liberar `microphone` e `screen-wake-lock`. Hoje o site não tem nenhuma das duas.
 5. Avaliar um servidor PeerJS próprio se o público instável incomodar.
 
@@ -151,7 +165,6 @@ Para repetir: suba o pacote `peer` localmente, defina `window.KARAOKE_PEER = { h
 
 - Reações ao vivo durante a música, somadas à nota da plateia.
 - Listas por clima: sertanejo, pagode, pop, infantil.
-- Fila justa, alternando cantores.
 - Recordação da festa: imagem com selfies e ranking para baixar.
 - Nota por afinação. Sem a melodia original, dá para medir estabilidade e entrada no tempo, não se a pessoa acertou a música.
 - Senha do anfitrião. Hoje qualquer convidado pode pausar, pular e tirar músicas.

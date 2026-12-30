@@ -1,7 +1,7 @@
 // Tema visual do karaokê. Para voltar ao visual padrão, troque 'gotico' por 'padrao'.
 // Roda antes do CSS pintar a tela e antes dos módulos, que leem o tema em <html data-tema>.
 (() => {
-  const TEMA = 'gotico';
+  const TEMA = 'padrao';
   const root = document.documentElement;
   root.dataset.tema = TEMA;
   if (TEMA !== 'gotico') return;

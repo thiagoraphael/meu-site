@@ -6,6 +6,10 @@ const BAT_PATH = new Path2D(BAT);
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
+// Modo leve (TV com pouca memória): só o som e a legenda, sem partículas no canvas.
+let lite = false;
+export const setLite = (value) => { lite = value; };
+
 let audio;
 export function wakeAudio() {
   audio ??= new AudioContext();
@@ -149,7 +153,7 @@ function beams(ctx, w, h, t) {
 
 export function burst(canvas, type) {
   SOUNDS[type]?.();
-  if (!BUILD[type] || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!BUILD[type] || lite || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const w = canvas.width = canvas.clientWidth;
   const h = canvas.height = canvas.clientHeight;
   const ctx = canvas.getContext('2d');
